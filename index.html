@@ -112,6 +112,8 @@ a{overflow-wrap:anywhere;word-break:break-word}
 .entry-error{background:#450a0a;color:#fecaca;border:1px solid #ef4444;border-radius:10px;padding:10px 12px;font-weight:700}
 .entry-paths h3{margin:14px 0 6px}
 .recent-room{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.recent-delete{min-width:44px;min-height:44px;padding:8px 12px;flex:0 0 auto;background:transparent!important;border:1px solid #64748b!important;color:#fca5a5!important;font-size:1.05rem;line-height:1}
+.recent-room .alt{min-height:44px;max-width:100%}
 .room-code-big{font-size:1.7rem;letter-spacing:.12em;color:#6ee7b7}
 .share-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .share-actions button{min-height:44px}
@@ -1398,8 +1400,26 @@ function renderRecentRooms(){
   if(rejoin)rejoin.innerHTML='<p><button type="button" onclick="rejoinRoom(\''+esc(last.code)+'\',\''+esc(last.examId||'')+'\',\''+esc(last.mode||'study')+'\')">↩ Rejoin last room '+esc(last.code)+'</button></p>';
   box.innerHTML='<h3>🕘 Recent rooms</h3>'+list.map(function(r){
     return '<p class="recent-room"><button type="button" class="alt" onclick="rejoinRoom(\''+esc(r.code)+'\',\''+esc(r.examId||'')+'\',\''+esc(r.mode||'study')+'\')">↩ '+esc(r.code)+'</button>'
+      +'<button type="button" class="recent-delete" aria-label="Delete this room '+esc(r.code)+' / امسح الغرفة دي" title="Delete this room / امسح الغرفة دي" onclick="deleteRecentRoom(\''+esc(r.code)+'\')">✕</button>'
       +'<span style="color:#cbd5e1">'+esc(examTitle(r.examId||''))+' · '+new Date(r.at).toLocaleDateString()+'</span></p>';
   }).join('')+'<p><button type="button" class="alt" onclick="clearRecentRooms()">Clear recent rooms</button></p>';
+}
+function deleteRecentRoom(roomCode){
+  try{
+    var key='cementRecentRooms:'+location.pathname;
+    var list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    if(!Array.isArray(list))list=[];
+    list=list.filter(function(r){return r&&r.code!==roomCode});
+    if(list.length)localStorage.setItem(key,JSON.stringify(list));
+    else localStorage.removeItem(key);
+    var lastKey='cementLastRoom:'+location.pathname,last=null;
+    try{last=JSON.parse(localStorage.getItem(lastKey)||'null')}catch(e){}
+    if(last&&last.code===roomCode){
+      if(list.length)localStorage.setItem(lastKey,JSON.stringify(list[0]));
+      else localStorage.removeItem(lastKey);
+    }
+  }catch(e){}
+  renderRecentRooms();
 }
 function clearRecentRooms(){
   try{localStorage.removeItem('cementRecentRooms:'+location.pathname);
