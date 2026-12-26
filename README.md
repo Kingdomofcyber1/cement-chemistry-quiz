@@ -1,8 +1,8 @@
 # Cement Chemistry Quiz — Chm3101 / اختبار كيمياء الأسمنت
 
-Interactive Final 2026 quiz: 24 MCQ + Essay Q2 (Dry vs Wet), Study/Exam modes, timer, friend challenge by name + random code + share link, leaderboard with progress and gaps.
+Interactive Final 2026 quiz: 24 MCQ + Essay Q2 (Dry vs Wet), Study/Exam modes, timer, separate create/join friend-challenge flows, cryptographically random unambiguous challenge codes, share links, leaderboard with progress and gaps, and a persisted English/Arabic interface choice.
 
-اختبار تفاعلي لامتحان Final 2026: 24 سؤال اختيار من متعدد + سؤال مقالي، وضع مذاكرة/امتحان، مؤقّت، وتحدي أصدقاء بالاسم وكود عشوائي ولينك مشاركة ولوحة منافسة بالتقدم ونقاط الضعف.
+اختبار تفاعلي لامتحان Final 2026: 24 سؤال اختيار من متعدد + سؤال مقالي، وضع مذاكرة/امتحان، مؤقّت، وإنشاء/دخول منفصلان لتحدي الأصدقاء، وأكواد عشوائية آمنة بحروف وأرقام واضحة، ولينك مشاركة ولوحة منافسة بالتقدم ونقاط الضعف، مع حفظ اختيار اللغة عربي/إنجليزي.
 
 Every question explains in Arabic and English: why the answer is correct, why the other options are wrong, the slide reference, and what to memorize. Answers are unchanged from the exam paper, including the Q4 typo note and Q19 missing-option note (not graded).
 
