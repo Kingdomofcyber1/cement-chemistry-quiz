@@ -49,6 +49,30 @@ a{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:480px){.wrap{padding:8px}.card{padding:12px;border-radius:14px;margin:10px 0}button{padding:11px}h1{margin:4px 0 8px}h2,h3{margin:8px 0}p{margin:8px 0}select{font-size:.85rem;padding-left:8px}}
 @media(max-width:379px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid button{min-height:48px;font-size:1rem}select{font-size:.8rem}}
 .slide-ref{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0;padding:12px 14px;border:2px solid #f59e0b;background:#451a03;color:#fff7ed;border-radius:12px;font-size:1rem;line-height:1.5;clear:both}.slide-ref a{color:#fde68a;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
+
+/* Essay Question (1): visible at top; table becomes labelled cards on mobile */
+.essay-card{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.28);scroll-margin-top:16px}
+.essay-kicker{display:inline-block;background:#92400e;color:#fff7ed;border-radius:999px;padding:5px 11px;font-weight:800;font-size:.85rem}
+.essay-question{font-size:1.08rem;line-height:1.65}
+.essay-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #334155;border-radius:12px}
+.essay-table{display:table;width:100%;min-width:680px;border-collapse:collapse;background:#020617}
+.essay-table th{background:#1e3a5f;color:#fff;text-align:left}
+.essay-table th,.essay-table td{border:1px solid #334155;padding:11px;vertical-align:top;line-height:1.5}
+.essay-table td:first-child{font-weight:800;color:#fde68a;width:25%}
+.essay-table td:nth-child(2),.essay-table td:nth-child(3){width:37.5%}
+.essay-ar{background:#111827;border:1px solid #334155;border-radius:12px;padding:14px;margin-top:14px;line-height:1.9}
+.essay-ar ul{margin:8px 0;padding-inline-start:22px}
+@media(max-width:640px){
+ .essay-table-wrap{overflow:visible;border:0;border-radius:0}
+ .essay-table,.essay-table tbody,.essay-table tr,.essay-table td{display:block;width:100%;min-width:0}
+ .essay-table{background:transparent}
+ .essay-table thead{display:none}
+ .essay-table tr{background:#020617;border:1px solid #475569;border-radius:14px;padding:12px;margin:12px 0}
+ .essay-table td{border:0;padding:9px 0;width:100%!important}
+ .essay-table td+td{border-top:1px solid #1e293b}
+ .essay-table td:first-child{color:#fde68a;font-size:1.02rem;padding-top:2px}
+ .essay-table td[data-label]::before{content:attr(data-label);display:block;color:#93c5fd;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+}
 /* Leaderboard: stacked player cards (no table, no letter-by-letter breaking) */
 .board-cards{display:grid;gap:12px;width:100%;min-width:0}
 .player-card{background:#020617;border:1px solid #334155;border-radius:14px;padding:14px;min-width:0}
@@ -64,6 +88,14 @@ a{overflow-wrap:anywhere;word-break:break-word}
 .gap-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .gap-chip{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:5px 10px;font-size:.85rem;line-height:1.35;overflow-wrap:break-word;word-break:normal}
 .gaps-none{color:#94a3b8}
+/* Join notification toasts */
+.join-toasts{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1000;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.join-toast{pointer-events:auto;display:flex;align-items:center;gap:10px;width:min(480px,100%);background:#064e3b;color:#ecfdf5;border:1px solid #34d399;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.55);font-weight:700;animation:join-toast-in .25s ease-out}
+.join-toast .join-toast-text{flex:1;min-width:0;overflow-wrap:break-word}
+.join-toast button{flex:0 0 auto;min-height:44px;min-width:44px;padding:8px 10px;background:rgba(255,255,255,.14);border-radius:10px}
+@keyframes join-toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.join-toast{animation:none}}
+.join-alert-note{color:#cbd5e1}
 </style></head>
 <body><div class="wrap">
 <header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
@@ -75,7 +107,7 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <option value="midterm" disabled>Midterm — coming soon</option>
 <option value="past-exams" disabled>Past exams — coming soon</option>
 </select></label>
-<p id="examMeta">24 MCQ (23 graded + 1 paper note) + Essay Q2 · Study/Exam modes · Friend challenge</p>
+<p id="examMeta">24 MCQ (23 graded + 1 paper note) + Essay Question (1) · Study/Exam modes · Friend challenge</p>
 <p><button id="installBtn" class="alt hidden" data-i18n="install">Install app</button></p>
 <p id="installHint" style="color:#cbd5e1" data-i18n="installHint">Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen</p></section>
 <section id="start" class="card"><h2 data-i18n="start">Start</h2>
@@ -87,35 +119,58 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <label><span data-i18n="challengeCode">Challenge code</span><input id="joinCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CEM-ABC234"></label>
 <p style="color:#cbd5e1" data-i18n="codeHint">Codes use unambiguous characters only (no 0, 1, I, L, or O).</p>
 <p><button type="button" class="alt" onclick="joinChallenge()" data-i18n="joinButton">Join challenge</button></p>
-<p id="share"></p></section>
+<p style="color:#cbd5e1">Live sync is automatic: your friend only needs the code — no account, and no need to send results back.</p><p id="share"></p></section>
 
 <main id="quiz" class="hidden">
+
+<section id="essay" class="card essay-card" aria-labelledby="essayTitle">
+<span class="essay-kicker">Essay · 12 marks</span>
+<h2 id="essayTitle">Question (1)</h2>
+<p class="essay-question"><strong>1. In a table Compare between dry process and wet process,</strong><br>
+1-Ability to adjust the correct proportion, 2-the difficulties to do the operation, 3-the quality of the cement produced, 4-fuel consumption, 5-suitability for blended cements and 6-which including thick paste like cakes or a slurry</p>
+<p class="slide-ref">📚 <b>Slide references:</b> Chapter 3, Slide 13 (Dry Process quality) · Chapter 3, Slide 17 (Wet Process quality)<br><a href="https://drive.google.com/drive/folders/1B6cYwqA5e8Yb7-N3pPxOlZULOVL4Tzn5" target="_blank" rel="noopener">Open doctor slides on Drive ↗</a></p>
+<div class="essay-table-wrap"><table class="essay-table">
+<thead><tr><th>Comparison Point</th><th>Dry Process (الطريقة الجافة)</th><th>Wet Process (الطريقة الرطبة)</th></tr></thead>
+<tbody>
+<tr><td>1. Ability to adjust the correct proportion</td><td data-label="Dry Process (الطريقة الجافة)">Difficult to adjust and control correct proportions of constituents.</td><td data-label="Wet Process (الطريقة الرطبة)">Easy and better controlled in slurry basins (correcting &amp; horizontal basins).</td></tr>
+<tr><td>2. Difficulties to do the operation</td><td data-label="Dry Process (الطريقة الجافة)">Cumbersome and difficult operation; slow.</td><td data-label="Wet Process (الطريقة الرطبة)">Smoother mixing and homogenization using agitators or pneumatic mixing.</td></tr>
+<tr><td>3. Quality of the cement produced</td><td data-label="Dry Process (الطريقة الجافة)">Not as good as the wet process (per Ch 3, Slide 13).</td><td data-label="Wet Process (الطريقة الرطبة)">Higher quality and better uniformity (per Ch 3, Slide 17).</td></tr>
+<tr><td>4. Fuel consumption</td><td data-label="Dry Process (الطريقة الجافة)">Lower in burning (less water to evaporate).</td><td data-label="Wet Process (الطريقة الرطبة)">Higher (more fuel needed to evaporate water from slurry).</td></tr>
+<tr><td>5. Suitability for blended cements</td><td data-label="Dry Process (الطريقة الجافة)">More suitable for dry blending and modern additions.</td><td data-label="Wet Process (الطريقة الرطبة)">Less common for modern blended cement operations.</td></tr>
+<tr><td>6. Thick paste like cakes or a slurry</td><td data-label="Dry Process (الطريقة الجافة)">Thick paste shaped into <strong>cakes</strong> (dried then burnt).</td><td data-label="Wet Process (الطريقة الرطبة)">Liquid mixture known as <strong>slurry</strong> (fed directly to rotary kiln).</td></tr>
+</tbody></table></div>
+<div class="essay-ar ar" dir="rtl" lang="ar">
+<h3>الشرح بالعربي</h3>
+<ul>
+<li><b>ضبط النسب:</b> في الطريقة الجافة ضبط نسب المكونات أصعب، أما الرطبة فأسهل وأدق داخل أحواض الـ slurry.</li>
+<li><b>صعوبة التشغيل:</b> الجافة مرهقة وبطيئة، والرطبة خلطها وتجانسها أسهل بالمقلّبات أو الخلط الهوائي.</li>
+<li><b>الجودة:</b> جودة الجافة أقل من الرطبة؛ الرطبة أعلى جودة وأكثر تجانسًا.</li>
+<li><b>استهلاك الوقود:</b> الجافة تستهلك وقودًا أقل لقلة الماء، والرطبة تحتاج وقودًا أكثر لتبخير ماء الـ slurry.</li>
+<li><b>الأسمنت المخلوط:</b> الجافة أنسب للخلط الجاف والإضافات الحديثة، والرطبة أقل شيوعًا في العمليات الحديثة.</li>
+<li><b>شكل الخلطة:</b> الجافة عجينة سميكة على هيئة cakes تُجفف ثم تُحرق، والرطبة خليط سائل slurry يدخل الفرن الدوار مباشرة.</li>
+</ul>
+<p><b>احفظها كده:</b> الجافة = ضبط أصعب + تشغيل أبطأ + جودة أقل + وقود أقل + أنسب للمخلوط + cakes. الرطبة = ضبط أسهل + تجانس أعلى + جودة أعلى + وقود أكثر + slurry.</p>
+</div>
+</section>
 <div class="card"><button type="button" onclick="setMode('study')" data-i18n="studyMode">Study Mode</button> <button type="button" class="alt" onclick="setMode('exam')" data-i18n="examMode">Exam Mode</button>
-<button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Q2 (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
+<button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Question (1) (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
 <div id="grid" class="grid" style="margin-top:12px"></div></div>
 
 <nav class="sticky-nav" aria-label="Question navigation"><button type="button" class="alt" id="prevBtn" onclick="prevQuestion()">← Previous</button><span class="qpos" id="qPos">Question 1 / 24</span><button type="button" id="nextBtn" onclick="nextQuestion()">Next →</button></nav>
 <section id="qlist"></section>
 <p><button type="button" onclick="finish()" data-i18n="finish">Finish &amp; Results</button></p>
 
-<section id="essay" class="card hidden"><h2>Essay Q2 — Compare Dry vs Wet Process (12 marks)</h2>
-<table><tr><th>Point</th><th>Dry Process</th><th>Wet Process</th></tr>
-<tr><td>Adjust proportions</td><td>Difficult to adjust/control</td><td>Easy, better controlled in slurry basins</td></tr>
-<tr><td>Operation difficulty</td><td>Cumbersome, difficult, slow</td><td>Smoother mixing/homogenization</td></tr>
-<tr><td>Quality</td><td>Lower (Ch3 Slide13)</td><td>Higher, uniform (Ch3 Slide17)</td></tr>
-<tr><td>Fuel</td><td>Lower burning fuel</td><td>Higher — evaporate slurry water</td></tr>
-<tr><td>Blended cements</td><td>More suitable dry blending</td><td>Less common modern</td></tr>
-<tr><td>Form</td><td>Thick paste / cakes</td><td>Slurry</td></tr></table></section>
 
 <section id="results" class="card hidden"></section>
-<section class="card"><h2 data-i18n="leaderboard">Leaderboard</h2><div id="board"></div><p id="share2"></p></section>
+<section class="card"><h2 data-i18n="leaderboard">Leaderboard</h2><p id="syncStatus" role="status" style="color:#cbd5e1">Live sync starts when you create or join a challenge. Anyone with the code can see names, scores and progress here — answers are never sent.</p><p><button id="joinAlertToggle" type="button" class="alt" aria-pressed="true" onclick="toggleJoinAlerts()">🔔 Join alerts: On</button> <span class="join-alert-note">Toast + sound/vibration when a friend enters the room.</span></p><div id="board"></div><p id="share2"></p></section>
 </main></div>
+<div id="joinToasts" class="join-toasts" aria-live="polite" aria-atomic="false"></div>
 <script>
 const questions=[{"q": "1- plastic body that easily can be shaped and that hardens after some time to yield a strong, stone hard body", "options": ["a) mortar", "b) water", "c) cement", "d) cement mixed with water"], "correct": 2, "slide": "Chapter 3, Slide 2", "topic": "Definition of cement", "why_en": "Cement is the plastic binder that can be shaped then hardens into a stone-like body.", "why_ar": "الأسمنت هو المادة الرابطة اللدنة التي تُشكَّل ثم تتصلب كالحجر.", "mem_en": "Cement = plastic → hard stone-like body.", "mem_ar": "الأسمنت: لدِن يُشكَّل ثم يتصلب كالحجر.", "wrong_en": ["Mortar is cement+sand+water, not the binder itself.", "Water alone never hardens.", "—", "The paste is cement+water; the material defined is cement."], "wrong_ar": ["المونة أسمنت+رمل+ماء وليست المادة نفسها.", "الماء وحده لا يتصلب.", "—", "العجينة أسمنت+ماء، والمقصود المادة: الأسمنت."], "note": false}, {"q": "2- materials containing Calcium, Silica, Alumina, and Iron are", "options": ["a) admixtures", "b) clay", "c) pozzolanic material", "d) cement raw material"], "correct": 3, "slide": "Chapter 3, Slide 5", "topic": "Raw materials", "why_en": "Ca, Si, Al and Fe are the main oxides in cement raw materials.", "why_ar": "Ca وSi وAl وFe هي المكونات الأساسية للمواد الخام للأسمنت.", "mem_en": "Raw meal = Ca + Si + Al + Fe.", "mem_ar": "الخلطة الخام = كالسيوم + سيليكا + ألومينا + حديد.", "wrong_en": ["Admixtures are small additions, not the main oxides.", "Clay supplies Si/Al but not all four as the raw mix.", "Pozzolana is a siliceous addition, not the full raw material.", "—"], "wrong_ar": ["الإضافات كميات صغيرة وليست المكونات الأساسية.", "الطين يمد Si/Al فقط وليس الخلطة كاملة.", "البوزولانا إضافة سيليسية وليست المادة الخام كاملة.", "—"], "note": false}, {"q": "3- manufactured in three grades 33, 43 and 53", "options": ["a) any cement", "b) OPC", "c) pozzolanic cement", "d) cement raw material"], "correct": 1, "slide": "Chapter 3, Slide 5", "topic": "OPC grades", "why_en": "Ordinary Portland Cement is made in grades 33, 43 and 53.", "why_ar": "الأسمنت البورتلاندي العادي OPC يُصنع بدرجات 33 و43 و53.", "mem_en": "OPC grades: 33 – 43 – 53.", "mem_ar": "درجات OPC: 33 – 43 – 53.", "wrong_en": ["Not every cement uses these grades.", "—", "Pozzolanic cement is not graded 33/43/53 here.", "Raw material is unburnt feed, not graded cement."], "wrong_ar": ["ليست كل أنواع الأسمنت بهذه الدرجات.", "—", "الأسمنت البوزولاني ليس بدرجات 33/43/53 هنا.", "المادة الخام قبل الحرق وليست أسمنتًا مصنفًا."], "note": false}, {"q": "4- concrete mortar made with cement, water, and sand in the ratio of 1:1:3, cured for 28 days under controlled conditions achieves a minimum compressive strength of 39 N/mm2.", "options": ["a) 33-grade cement", "b) 43-grade cement", "c) 53-grade cement", "d) 39-grade cement"], "correct": 1, "slide": "Chapter 3, Slide 5 (paper typo note)", "topic": "OPC grades", "why_en": "Paper typo: 39 N/mm²; standard grades are 33/43/53, closest/course answer is 43-grade. Answer unchanged.", "why_ar": "خطأ مطبعي في الورقة: 39، والدرجات القياسية 33/43/53 والأقرب حسب المنهج 43. الإجابة كما هي.", "mem_en": "Grades only 33/43/53; 39 is a typo.", "mem_ar": "الدرجات فقط 33/43/53؛ و39 خطأ مطبعي.", "wrong_en": ["33 is below the stated strength class.", "—", "53 is higher than intended.", "39-grade does not exist."], "wrong_ar": ["33 أقل من المقاومة المذكورة.", "—", "53 أعلى من المقصود.", "لا توجد درجة 39."], "note": true}, {"q": "5- There exist two methods for preparing raw mixture in cement manufacturing", "options": ["a) wet and dry", "b) mixing and firing", "c) firing and grinding", "d) all"], "correct": 0, "slide": "Chapter 3, Slide 11", "topic": "Raw mix methods", "why_en": "Raw mixture is prepared by the wet or dry process.", "why_ar": "تُحضَّر الخلطة الخام بالطريقة الرطبة أو الجافة.", "mem_en": "Raw mix: Wet vs Dry.", "mem_ar": "تحضير الخلطة: رطبة مقابل جافة.", "wrong_en": ["—", "Mixing/firing are steps, not the two methods.", "Firing/grinding are later steps.", "Not all are methods of raw preparation."], "wrong_ar": ["—", "الخلط والحرق خطوات وليستا الطريقتين.", "الحرق والطحن خطوات لاحقة.", "ليست كلها طرق تحضير الخلطة."], "note": false}, {"q": "6- a steel tube lined inside with fire bricks. It goes to 120 m long and from 2.5-3.5 m in diameter", "options": ["a) ball mill", "b) silos", "c) blast furnace", "d) rotary kiln"], "correct": 3, "slide": "Chapter 3, Slide 19", "topic": "Rotary kiln", "why_en": "The long steel tube lined with fire bricks is the rotary kiln.", "why_ar": "الأنبوب الفولاذي الطويل المبطن بطوب حراري هو الفرن الدوار.", "mem_en": "Kiln: 120 m long, 2.5–3.5 m diameter, fire-brick lining.", "mem_ar": "الفرن الدوار: طول 120م، قطر 2.5–3.5م، تبطين حراري.", "wrong_en": ["Ball mill grinds, not burns.", "Silos store material.", "Blast furnace is for iron.", "—"], "wrong_ar": ["المطحنة الكروية للطحن لا الحرق.", "الصوامع للتخزين.", "الفرن العالي للحديد.", "—"], "note": false}, {"q": "7- 'nodules' changes to clinkers at this temperature", "options": ["a) 850-900", "b) 1400-1550", "c) 1500-1650", "d) 1700-1850"], "correct": 2, "slide": "Chapter 3, Slide 20", "topic": "Clinkering temperature", "why_en": "Nodules become clinker in the sintering zone at 1500–1650 °C.", "why_ar": "تتحول العقيدات إلى كلنكر في منطقة التلبيد عند 1500–1650 °C.", "mem_en": "Clinkering: 1500–1650 °C.", "mem_ar": "تكوين الكلنكر: 1500–1650 °C.", "wrong_en": ["850–900 is calcination range.", "1400–1550 is below course range.", "—", "1700–1850 is too high."], "wrong_ar": ["850–900 نطاق التكليس.", "1400–1550 أقل من نطاق المنهج.", "—", "1700–1850 أعلى من اللازم."], "note": false}, {"q": "8- The clinker is transferred from the coolers to the storehouse is kept for a certain length of time for", "options": ["a) storing", "b) cooling", "c) CaO hydration", "d) quality control requirements"], "correct": 2, "slide": "Chapter 3, Slide 20", "topic": "Free lime hydration", "why_en": "Clinker is kept so free lime (CaO) hydrates/quenches before grinding.", "why_ar": "يُترك الكلنكر ليتميه/ينطفئ الجير الحر CaO قبل الطحن.", "mem_en": "Store clinker → hydrate free CaO.", "mem_ar": "تخزين الكلنكر لتميه الجير الحر.", "wrong_en": ["Storage is the place, not the purpose.", "Cooling already happened in coolers.", "—", "QC is general, not the stated reason."], "wrong_ar": ["التخزين مكان وليس الغرض.", "التبريد حدث في المبردات.", "—", "الجودة سبب عام وليس المذكور."], "note": false}, {"q": "9- Gypsum added to clinker for", "options": ["a) adjusting setting, helps the grinding", "b) forming Ettringite", "c) increase the production", "d) none"], "correct": 0, "slide": "Chapter 3, Slide 20", "topic": "Gypsum role", "why_en": "Gypsum controls setting time and helps grinding.", "why_ar": "الجبس يضبط زمن الشك ويساعد في الطحن.", "mem_en": "Gypsum = set control + grinding aid.", "mem_ar": "الجبس = ضبط الشك + مساعدة الطحن.", "wrong_en": ["—", "Ettringite formation is a reaction, not the stated purpose.", "It does not mainly increase production.", "One option is correct."], "wrong_ar": ["—", "تكوين الإترينجيت تفاعل وليس الغرض المذكور.", "لا يزيد الإنتاج أساسًا.", "يوجد اختيار صحيح."], "note": false}, {"q": "10- Setting and hardening under water and dominating C-S-H formed when reacted with water", "options": ["a) gypsum", "b) non-hydraulic materials", "c) pozzolanic materials", "d) all"], "correct": 2, "slide": "Course slides — Hydraulic / pozzolanic materials (search this topic in Drive)", "topic": "Pozzolanic materials", "why_en": "Pozzolanic/hydraulic materials set under water and form C-S-H.", "why_ar": "المواد البوزولانية/الهيدروليكية تتصلب تحت الماء وتكوّن C-S-H.", "mem_en": "Under water + C-S-H = pozzolanic/hydraulic.", "mem_ar": "تحت الماء + C-S-H = بوزولاني/هيدروليكي.", "wrong_en": ["Gypsum alone is not the C-S-H former here.", "Non-hydraulic cannot set under water.", "—", "Not all options fit."], "wrong_ar": ["الجبس وحده ليس مكوّن C-S-H هنا.", "غير الهيدروليكي لا يتصلب تحت الماء.", "—", "ليست كل الاختيارات مناسبة."], "note": false}, {"q": "11- The need for Blended cement is to", "options": ["a) energy consumption lowering", "b) CO2 emission lowering", "c) adding a value to cement", "d) all"], "correct": 3, "slide": "Course slides — Blended cement (search this topic in Drive)", "topic": "Blended cement", "why_en": "Blended cement lowers energy and CO₂ and adds value — all reasons.", "why_ar": "الأسمنت المخلوط يقلل الطاقة وCO₂ ويضيف قيمة — كل الأسباب.", "mem_en": "Blended = less energy + less CO₂ + added value.", "mem_ar": "المخلوط = طاقة أقل + CO₂ أقل + قيمة مضافة.", "wrong_en": ["True but incomplete.", "True but incomplete.", "True but incomplete.", "—"], "wrong_ar": ["صحيح لكنه غير كامل.", "صحيح لكنه غير كامل.", "صحيح لكنه غير كامل.", "—"], "note": false}, {"q": "12- have a role in delaying the setting of cement", "options": ["a) C4AF", "b) gypsum", "c) C3S", "d) C2S"], "correct": 1, "slide": "Chapter 3, Slide 20", "topic": "Gypsum / setting", "why_en": "Gypsum retards/controls setting.", "why_ar": "الجبس يؤخر/يضبط شك الأسمنت.", "mem_en": "Delay setting = gypsum.", "mem_ar": "تأخير الشك = الجبس.", "wrong_en": ["C4AF affects colour/flux, not retardation.", "—", "C3S gives early strength.", "C2S gives later strength."], "wrong_ar": ["C4AF للون/الصهر لا التأخير.", "—", "C3S للمقاومة المبكرة.", "C2S للمقاومة المتأخرة."], "note": false}, {"q": "13- have a role in grinding the clinker", "options": ["a) C4AF", "b) gypsum", "c) C3S", "d) C2S"], "correct": 1, "slide": "Chapter 3, Slide 20", "topic": "Gypsum / grinding", "why_en": "Gypsum also helps grinding clinker.", "why_ar": "الجبس يساعد أيضًا في طحن الكلنكر.", "mem_en": "Gypsum helps grinding.", "mem_ar": "الجبس يساعد الطحن.", "wrong_en": ["C4AF is a clinker phase.", "—", "C3S is a clinker phase.", "C2S is a clinker phase."], "wrong_ar": ["C4AF طور كلنكر.", "—", "C3S طور كلنكر.", "C2S طور كلنكر."], "note": false}, {"q": "14- Is the best cementing material and the more it is present in cement the better the cement is", "options": ["a) C2S", "b) C3A", "c) C3S", "d) C4AF"], "correct": 2, "slide": "Chapter 6, Slide 2", "topic": "C3S", "why_en": "Tricalcium silicate C3S is the best cementing material.", "why_ar": "سيليكات ثلاثي الكالسيوم C3S أفضل مادة رابطة.", "mem_en": "Best binder = C3S.", "mem_ar": "أفضل رابط = C3S.", "wrong_en": ["C2S is slower/later strength.", "C3A is fast but weak/sulfate-sensitive.", "—", "C4AF contributes least strength."], "wrong_ar": ["C2S أبطأ/مقاومة متأخرة.", "C3A سريع لكنه أضعف وحساس للكبريتات.", "—", "C4AF أقل مساهمة في المقاومة."], "note": false}, {"q": "15- The result of incomplete burning of clinker make the clinker contains", "options": ["a) impurities", "b) Ettringite", "c) CaO", "d) gel"], "correct": 2, "slide": "Chapter 6, Slide 3", "topic": "Free lime", "why_en": "Incomplete burning leaves free lime CaO.", "why_ar": "الحرق غير المكتمل يترك جيرًا حرًا CaO.", "mem_en": "Incomplete burning → free CaO.", "mem_ar": "حرق ناقص ← CaO حر.", "wrong_en": ["Impurities is too general.", "Ettringite forms on hydration with sulfate.", "—", "Gel forms on hydration."], "wrong_ar": ["الشوائب وصف عام.", "الإترينجيت يتكون عند التميه مع الكبريتات.", "—", "الجل يتكون عند التميه."], "note": false}, {"q": "16- Determined by Le-Chatelier apparatus", "options": ["a) w/c ratio", "b) free lime", "c) Loss of ignition", "d) Insoluble residue"], "correct": 1, "slide": "Chapter 5.1, Slide 14", "topic": "Le Chatelier", "why_en": "Le Chatelier tests soundness/expansion linked to free lime.", "why_ar": "جهاز Le Chatelier لاختبار الثبات/التمدد المرتبط بالجير الحر.", "mem_en": "Le Chatelier = soundness / free lime.", "mem_ar": "Le Chatelier = الثبات/الجير الحر.", "wrong_en": ["w/c is mix proportion.", "—", "LOI is by heating weight loss.", "Insoluble residue is by acid treatment."], "wrong_ar": ["نسبة الماء للأسمنت نسبة خلطة.", "—", "فقد الاشتعال بفقد الوزن بالتسخين.", "البقايا غير الذائبة بمعالجة حمضية."], "note": false}, {"q": "17- measured by sieve analysis or by specific surface", "options": ["a) fineness", "b) consistency", "c) loss of ignition", "d) Insoluble residue"], "correct": 0, "slide": "Chapter 5.1, Slide 12", "topic": "Fineness", "why_en": "Fineness is measured by sieve analysis or specific surface.", "why_ar": "النعومة تُقاس بالتحليل المنخلي أو المساحة السطحية النوعية.", "mem_en": "Fineness = sieve / specific surface.", "mem_ar": "النعومة = منخل/مساحة سطحية.", "wrong_en": ["—", "Consistency is Vicat penetration.", "LOI is weight loss on ignition.", "Insoluble residue is chemical residue."], "wrong_ar": ["—", "القوام باختراق فيكات.", "فقد الاشتعال فقد وزن.", "البقايا غير الذائبة بقايا كيميائية."], "note": false}, {"q": "18- use a bauxite and limestone at high temperatures in its manufacturing", "options": ["a) OPC", "b) high early strength cement", "c) quick setting cement", "d) high alumina cement"], "correct": 3, "slide": "Chapter 4, Slide 6", "topic": "High alumina cement", "why_en": "High alumina cement is made by fusing bauxite + limestone.", "why_ar": "الأسمنت عالي الألومينا بصهر البوكسيت والحجر الجيري.", "mem_en": "Bauxite + limestone = high alumina cement.", "mem_ar": "بوكسيت + حجر جيري = أسمنت عالي الألومينا.", "wrong_en": ["OPC uses limestone+clay/shale.", "HES is OPC-based finer/higher C3S.", "Quick setting uses less gypsum/alumina addition.", "—"], "wrong_ar": ["OPC من حجر جيري+طين.", "المقاومة المبكرة أساسه OPC أنعم/أعلى C3S.", "سريع الشك بجبس أقل/إضافة ألومينا.", "—"], "note": false}, {"q": "19- used clinker, gypsum, and granulated slag in its manufacturing", "options": ["a) OPC", "b) high early strength cement", "c) quick setting cement", "d) high alumina cement"], "correct": -1, "slide": "Course slides — Portland slag cement (paper note: correct option missing)", "topic": "Portland slag cement", "why_en": "Clinker + gypsum + granulated slag = Portland slag cement, missing from paper options; not graded. Answer unchanged.", "why_ar": "كلنكر + جبس + خبث محبب = أسمنت بورتلاندي خبثي، غير موجود في اختيارات الورقة؛ لا يُحسب. الإجابة كما هي.", "mem_en": "Clinker+gypsum+slag = Portland slag cement.", "mem_ar": "كلنكر+جبس+خبث = بورتلاندي خبثي.", "wrong_en": ["OPC has no granulated slag as main component.", "HES is not slag cement.", "Quick setting is not slag cement.", "High alumina uses bauxite+limestone."], "wrong_ar": ["OPC لا يحتوي خبثًا محببًا كمكون رئيسي.", "المقاومة المبكرة ليست خبثيًا.", "سريع الشك ليس خبثيًا.", "عالي الألومينا من بوكسيت+حجر جيري."], "note": true}, {"q": "20- Portland cement mixed with small quantities of materials like oils, fats is a ...... cement", "options": ["a) quick setting", "b) low heat", "c) air entraining", "d) chemically inert"], "correct": 2, "slide": "Chapter 4, Slide 10", "topic": "Air entraining cement", "why_en": "Oils/fats/resins entrain tiny air bubbles.", "why_ar": "الزيوت/الدهون/الراتنجات تُدخل فقاعات هواء دقيقة.", "mem_en": "Oils/fats = air-entraining.", "mem_ar": "زيوت/دهون = مُدخل للهواء.", "wrong_en": ["Quick setting is about setting speed.", "Low heat is about hydration heat.", "—", "Chemically inert uses fluorosilicate/glass."], "wrong_ar": ["سريع الشك عن سرعة الشك.", "منخفض الحرارة عن حرارة التميه.", "—", "الخامل كيميائيًا بفلوروسيليكات/زجاج."], "note": false}, {"q": "21- Cement formed by mixing suitable pigments with ordinary Portland cement is a ...... cement", "options": ["a) AIR ENTRAINING PORTLAND", "b) LOW HEAT", "c) WHITE", "d) COLORED"], "correct": 3, "slide": "Chapter 4, Slide 12", "topic": "Coloured cement", "why_en": "Pigments + OPC = coloured cement.", "why_ar": "أصباغ + OPC = أسمنت ملون.", "mem_en": "Pigments = coloured cement.", "mem_ar": "أصباغ = أسمنت ملون.", "wrong_en": ["Air entraining uses oils/fats.", "Low heat controls hydration heat.", "White cement is low-iron white clinker.", "—"], "wrong_ar": ["مُدخل الهواء بزيوت/دهون.", "منخفض الحرارة يتحكم بحرارة التميه.", "الأبيض كلنكر أبيض قليل الحديد.", "—"], "note": false}, {"q": "22- a mixture of pulverized aggregate and sodium fluorosilicate combined with liquid glass", "options": ["a) quick setting", "b) low heat", "c) air entraining", "d) chemically inert"], "correct": 3, "slide": "Chapter 4, Slide 14", "topic": "Chemically inert cement", "why_en": "Aggregate + sodium fluorosilicate + liquid glass = chemically inert cement.", "why_ar": "ركام مطحون + فلوروسيليكات صوديوم + زجاج سائل = أسمنت خامل كيميائيًا.", "mem_en": "Fluorosilicate + liquid glass = chemically inert.", "mem_ar": "فلوروسيليكات + زجاج سائل = خامل كيميائيًا.", "wrong_en": ["Quick setting is speed.", "Low heat is heat control.", "Air entraining is bubbles.", "—"], "wrong_ar": ["سريع الشك سرعة.", "منخفض الحرارة تحكم بالحرارة.", "مُدخل الهواء فقاعات.", "—"], "note": false}, {"q": "23- active silica is considered as", "options": ["a) pozzolanic materials", "b) non-hydraulic materials", "c) fillers", "d) all"], "correct": 0, "slide": "Course slides — Pozzolanic materials / active silica (search this topic in Drive)", "topic": "Active silica", "why_en": "Active silica reacts pozzolanically with lime.", "why_ar": "السيليكا النشطة تتفاعل بوزولانيًا مع الجير.", "mem_en": "Active silica = pozzolanic.", "mem_ar": "سيليكا نشطة = بوزولانية.", "wrong_en": ["—", "It is reactive, not non-hydraulic.", "It is not inert filler.", "Not all fit."], "wrong_ar": ["—", "نشطة وليست غير هيدروليكية.", "ليست مالئًا خاملًا.", "ليست كلها مناسبة."], "note": false}, {"q": "24- Sand is considered as", "options": ["a) pozzolanic materials", "b) non-hydraulic materials", "c) fillers", "d) all"], "correct": 2, "slide": "Course slides — Fillers / sand (search this topic in Drive)", "topic": "Sand filler", "why_en": "Sand acts mainly as filler/aggregate.", "why_ar": "الرمل يعمل أساسًا كمالئ/ركام.", "mem_en": "Sand = filler.", "mem_ar": "الرمل = مالئ.", "wrong_en": ["Sand is not pozzolanic.", "Classification here is filler.", "—", "Not all fit."], "wrong_ar": ["الرمل ليس بوزولانيًا.", "تصنيفه هنا مالئ.", "—", "ليست كلها مناسبة."], "note": false}];
 let idx=0,ans=Array(24).fill(null),mode='study',finished=false,sec=0,timer=null,player='',code='';
 const $=id=>document.getElementById(id);
 const I18N={
-en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Q2 (12 Marks)',reset:'Reset',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'}};
+en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Question (1) (12 Marks)',reset:'Reset',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'}};
 let lang='en';
 function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
 function setLanguage(){lang='en';document.documentElement.lang='en';document.documentElement.dir='ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});if(typeof showShare==='function'&&code)showShare()}
@@ -131,19 +186,20 @@ function bdi(value){return esc(value).replace(/\b(?:C-S-H|C[234]S|C3A|C4AF|CaO|C
 const gradable=questions.filter(q=>q.correct!==-1).length;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function score(){let s=0,w=0;questions.forEach((q,i)=>{if(q.correct!==-1&&ans[i]!==null)(ans[i]===q.correct?s++:w++)});return{s,w}}
-function normalizePlayer(x){if(!x||typeof x!=='object')return null;const name=normalizeName(x.name),playerCode=normalizeCode(x.code);if(!name||!isValidCode(playerCode))return null;return{...x,name,code:playerCode,score:Number(x.score)||0,wrong:Number(x.wrong)||0,answered:Number(x.answered)||0,time:Number(x.time)||0,gaps:Array.isArray(x.gaps)?x.gaps.map(String):[],at:Number(x.at)||0}}
+function clampNum(v,min,max){const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.round(n))):min}
+function normalizePlayer(x){if(!x||typeof x!=='object')return null;const name=normalizeName(x.name),playerCode=normalizeCode(x.code);if(!name||!isValidCode(playerCode))return null;return{name,code:playerCode,score:clampNum(x.score,0,23),wrong:clampNum(x.wrong,0,23),answered:clampNum(x.answered,0,24),time:clampNum(x.time,0,86400),gaps:Array.isArray(x.gaps)?x.gaps.slice(0,24).map(g=>String(g).slice(0,80)):[],finished:!!x.finished,at:clampNum(x.at,0,4102444800000)}}
 function players(){try{const raw=JSON.parse(localStorage.getItem('cementPlayers')||'[]');const byIdentity=new Map();(Array.isArray(raw)?raw:[]).forEach(item=>{const p=normalizePlayer(item);if(p)byIdentity.set(p.code+'\u0000'+nameKey(p.name),p)});return[...byIdentity.values()]}catch{return[]}}
 function confirmOverwrite(name,playerCode){const existing=players().find(x=>x.code===playerCode&&nameKey(x.name)===nameKey(name));if(!existing||!(existing.answered>0||existing.score>0))return true;if(!confirm(t('overwrite')))return false;const remaining=players().filter(x=>!(x.code===playerCode&&nameKey(x.name)===nameKey(name)));try{localStorage.setItem('cementPlayers',JSON.stringify(remaining))}catch(e){}return true}
-function savePlayer(){let p=players().filter(x=>!(x.code===code&&nameKey(x.name)===nameKey(player)));let sc=score();let gaps=questions.filter((q,i)=>q.correct!==-1&&ans[i]!==null&&ans[i]!==q.correct).map(q=>q.topic);p.push({name:player,code,score:sc.s,wrong:sc.w,answered:ans.filter(a=>a!==null).length,time:sec,gaps,at:Date.now()});localStorage.setItem('cementPlayers',JSON.stringify(p));renderBoard()}
+function savePlayer(forceSync){let p=players().filter(x=>!(x.code===code&&nameKey(x.name)===nameKey(player)));let sc=score();let gaps=questions.filter((q,i)=>q.correct!==-1&&ans[i]!==null&&ans[i]!==q.correct).map(q=>q.topic);const me={name:player,code,score:sc.s,wrong:sc.w,answered:ans.filter(a=>a!==null).length,time:sec,gaps,finished,at:Date.now()};p.push(me);try{localStorage.setItem('cementPlayers',JSON.stringify(p))}catch(e){}renderBoard();if(typeof queueSyncPublish==='function')queueSyncPublish(me,!!forceSync)}
 function shareLink(){let payload=btoa(unescape(encodeURIComponent(JSON.stringify({code,players:players().filter(p=>p.code===code)}))));return location.href.split('#')[0]+'#challenge='+payload}
 let currentShareLink='';
 function copyShareLink(){if(currentShareLink&&navigator.clipboard)navigator.clipboard.writeText(currentShareLink)}
 function showShare(){if(!code)return;currentShareLink=shareLink();const html=`${esc(t('challengeCodeLabel'))}: <bdi dir="ltr"><b>${esc(code)}</b></bdi><br><a style="color:#6ee7b7" href="${esc(currentShareLink)}">Open challenge link</a> <button type="button" onclick="copyShareLink()">${esc(t('copyLink'))}</button>`;$('share').innerHTML=$('share2').innerHTML=html}
-function begin(){player=normalizeName(player);code=normalizeCode(code);if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));$('start').classList.add('hidden');$('quiz').classList.remove('hidden');$('who').innerHTML=`<bdi>${esc(player)}</bdi> · <bdi dir="ltr">${esc(code)}</bdi>`;showShare();render();clearInterval(timer);timer=setInterval(()=>{if(!finished){sec++;$('timer').textContent=fmt(sec)}},1000)}
+function begin(){player=normalizeName(player);code=normalizeCode(code);if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));$('start').classList.add('hidden');$('quiz').classList.remove('hidden');$('who').innerHTML=`<bdi>${esc(player)}</bdi> · <bdi dir="ltr">${esc(code)}</bdi>`;showShare();render();if(typeof unlockJoinAlertAudio==='function')unlockJoinAlertAudio();startRealtimeSync();savePlayer(true);clearInterval(timer);timer=setInterval(()=>{if(!finished){sec++;$('timer').textContent=fmt(sec)}},1000)}
 function createChallenge(){player=normalizeName($('createName').value);if(!player)return alert(t('enterName'));try{const used=new Set(players().map(p=>p.code));do{code=generateChallengeCode()}while(used.has(code))}catch(e){return alert(t('cryptoUnavailable'))}begin()}
 function joinChallenge(){player=normalizeName($('joinName').value);code=normalizeCode($('joinCode').value);$('joinName').value=player;$('joinCode').value=code;if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));if(!confirmOverwrite(player,code))return;begin()}
 function setMode(m){if(mode===m)return;mode=m;updateScore();refreshGridClasses();questions.forEach((q,qi)=>{if(ans[qi]!==null)updateCardState(qi)});const cur=document.getElementById('q-'+idx);if(cur)ensureExplanation(idx)}
-function toggleEssay(){$('essay').classList.toggle('hidden')}
+function toggleEssay(){$('essay').scrollIntoView({behavior:'smooth',block:'start'})}
 function navOffset(){const bar=document.querySelector('.sticky-nav');return (bar?bar.getBoundingClientRect().height:64)+20}
 function updateNav(){const pos=$('qPos');if(pos)pos.textContent='Question '+(idx+1)+' / 24';const p=$('prevBtn'),n=$('nextBtn');if(p)p.disabled=idx<=0;if(n)n.disabled=idx>=23;document.querySelectorAll('.qcard').forEach((c,i)=>c.classList.toggle('current',i===idx))}
 function goTo(i){idx=Math.max(0,Math.min(23,i));const el=document.getElementById('q-'+idx);updateNav();if(!el)return;ensureExplanation(idx);const top=el.getBoundingClientRect().top+window.scrollY-navOffset();window.scrollTo({top:Math.max(0,top),behavior:'smooth'});const h=el.querySelector('h2');if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),450)}}
@@ -172,11 +228,279 @@ $('grid').innerHTML=questions.map((qq,i)=>`<button onclick="goTo(${i})">${i+1}</
 questions.forEach((q,qi)=>{updateCardState(qi);updateGridItem(qi)});
 updateScore();updateNav();watchCurrent();renderBoard()}
 function renderBoard(){let p=players().filter(x=>!code||x.code===code).sort((a,b)=>b.score-a.score||a.time-b.time);
-$('board').innerHTML=p.length?`<div class="board-cards">${p.map((x,i)=>`<article class="player-card"><div class="player-head"><span class="player-rank">${i+1}</span><span class="player-name"><bdi>${esc(x.name)}</bdi></span></div><div class="player-stats"><div class="player-stat"><span class="label">Score</span><span class="value">${x.score}/23</span></div><div class="player-stat"><span class="label">Progress</span><span class="value">${x.answered}/24</span></div><div class="player-stat"><span class="label">Time</span><span class="value">${fmt(x.time)}</span></div></div><div class="player-gaps"><span class="label">Gaps to review</span>${x.gaps.length?`<div class="gap-chips">${x.gaps.map(g=>`<span class="gap-chip">${bdi(g)}</span>`).join('')}</div>`:'<span class="gaps-none">No gaps yet — great job!</span>'}</div></article>`).join('')}</div>`:'No players yet.'}
-function finish(){finished=true;savePlayer();let sc=score();let answered=ans.filter(a=>a!==null).length;$('results').classList.remove('hidden');
+$('board').innerHTML=p.length?`<div class="board-cards">${p.map((x,i)=>`<article class="player-card"><div class="player-head"><span class="player-rank">${i+1}</span><span class="player-name"><bdi>${esc(x.name)}</bdi>${x.finished?' <span class="gap-chip">Finished ✓</span>':''}</span></div><div class="player-stats"><div class="player-stat"><span class="label">Score</span><span class="value">${x.score}/23</span></div><div class="player-stat"><span class="label">Progress</span><span class="value">${x.answered}/24</span></div><div class="player-stat"><span class="label">Time</span><span class="value">${fmt(x.time)}</span></div></div><div class="player-gaps"><span class="label">Gaps to review</span>${x.gaps.length?`<div class="gap-chips">${x.gaps.map(g=>`<span class="gap-chip">${bdi(g)}</span>`).join('')}</div>`:'<span class="gaps-none">No gaps yet — great job!</span>'}</div></article>`).join('')}</div>`:'No players yet.'}
+function finish(){finished=true;savePlayer(true);let sc=score();let answered=ans.filter(a=>a!==null).length;$('results').classList.remove('hidden');
 $('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · Answered ${answered}/24 · ${fmt(sec)}</h2><p>Review each question above — explanations (Arabic + English, slide reference, what to memorize) load as you scroll to them. Q19 is a paper note: the correct answer, Portland slag cement, is missing from the paper options, so it counts toward progress but is not graded.</p>`;
 updateScore();refreshGridClasses();questions.forEach((q,qi)=>updateCardState(qi));ensureExplanation(idx);renderBoard();$('results').scrollIntoView({behavior:'smooth',block:'start'})}
-function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render();goTo(0)}
+function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render();savePlayer(true);goTo(0)}
+// REALTIME SYNC START
+// Free, no-account live sync for the static GitHub Pages quiz.
+// Transport: MQTT 3.1.1 over secure WebSocket to two public brokers
+// (EMQX + HiveMQ), dual-published so either broker alone is enough.
+// Retained messages let a friend who joins later with only the code see
+// everyone already in the challenge, even if the creator is offline.
+// Payloads are AES-GCM encrypted with a PBKDF2 key derived from the
+// challenge code, because public brokers are readable by anyone.
+// Only name/score/progress/time/gap topics are sent — never answers.
+// The share link remains as a fallback if both brokers are unreachable.
+const SYNC_BROKERS=[
+ {label:'EMQX',url:'wss://broker.emqx.io:8084/mqtt'},
+ {label:'HiveMQ',url:'wss://broker.hivemq.com:8884/mqtt'}];
+let syncClients=[],syncRoom='',syncKey=null,syncClientId='',syncTopicBase='',
+ syncLatestEnvelope=null,syncPublishTimer=null,syncGeneration=0,syncStarted=false,syncPendingRecord=null,
+ syncSessionId='',syncJoinedAt=0,syncStartedAt=0;
+const syncSeenEnvelopes=new Set();
+const syncSeenSessions=new Set();
+// Join alerts: toast always; sound + vibration optional (toggle, persisted).
+let joinAlertsEnabled=true,joinAlertAudioCtx=null;
+try{joinAlertsEnabled=localStorage.getItem('cementJoinAlerts')!=='off'}catch(e){}
+function updateJoinAlertToggle(){
+ const btn=$('joinAlertToggle');if(!btn)return;
+ btn.textContent=joinAlertsEnabled?'🔔 Join alerts: On':'🔕 Join alerts: Off';
+ btn.setAttribute('aria-pressed',joinAlertsEnabled?'true':'false');
+}
+function unlockJoinAlertAudio(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  if(!joinAlertAudioCtx)joinAlertAudioCtx=new AC();
+  if(joinAlertAudioCtx.state==='suspended')joinAlertAudioCtx.resume();
+  return joinAlertAudioCtx;
+ }catch(e){return null}
+}
+function playJoinAlertSound(){
+ if(!joinAlertsEnabled)return;
+ const ctx=unlockJoinAlertAudio();if(!ctx)return;
+ try{
+  const start=ctx.currentTime+0.01;
+  [[880,0],[1174.66,0.14]].forEach(([freq,offset])=>{
+   const osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.value=freq;
+   gain.gain.setValueAtTime(0.0001,start+offset);
+   gain.gain.exponentialRampToValueAtTime(0.16,start+offset+0.02);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start+offset+0.22);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(start+offset);osc.stop(start+offset+0.25);
+  });
+ }catch(e){}
+}
+function toggleJoinAlerts(){
+ joinAlertsEnabled=!joinAlertsEnabled;
+ try{localStorage.setItem('cementJoinAlerts',joinAlertsEnabled?'on':'off')}catch(e){}
+ updateJoinAlertToggle();
+ if(joinAlertsEnabled){playJoinAlertSound();try{if(navigator.vibrate)navigator.vibrate(40)}catch(e){}}
+}
+function notifyPlayerJoined(name){
+ const wrap=$('joinToasts');if(!wrap)return;
+ while(wrap.children.length>=3)wrap.firstElementChild.remove();
+ const toast=document.createElement('div');
+ toast.className='join-toast';toast.setAttribute('role','status');
+ toast.innerHTML=`<span class="join-toast-text">👋 <bdi>${esc(name)}</bdi> joined the room</span><button type="button" aria-label="Dismiss join notification">✕</button>`;
+ const dismiss=()=>{if(toast.parentNode)toast.remove()};
+ toast.querySelector('button').addEventListener('click',dismiss);
+ wrap.appendChild(toast);
+ setTimeout(dismiss,7000);
+ if(joinAlertsEnabled){
+  playJoinAlertSound();
+  try{if(navigator.vibrate)navigator.vibrate([90,40,90])}catch(e){}
+ }
+}
+updateJoinAlertToggle();
+function syncStatus(text){const el=$('syncStatus');if(el)el.textContent=text}
+function syncRefreshStatus(){
+ if(!syncStarted)return;
+ const up=syncClients.filter(c=>c.connected).length;
+ syncStatus(up>0?'🟢 Live sync connected — friends who enter the code appear here automatically.'
+  :'🟡 Live sync reconnecting… if it stays offline, use the share link below.');
+}
+function bytesToB64url(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64urlToBytes(text){const s=atob(String(text).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+async function sha256Hex(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function deriveSyncKey(room){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey(
+  {name:'PBKDF2',salt:new TextEncoder().encode('cement-quiz-sync-v1:'+room),iterations:120000,hash:'SHA-256'},
+  material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+function mqttEncodeLength(len){const out=[];do{let b=len%128;len=Math.floor(len/128);if(len>0)b|=128;out.push(b)}while(len>0);return out}
+function mqttString(text){const bytes=new TextEncoder().encode(text);return[bytes.length>>8,bytes.length&255,...bytes]}
+function mqttPacket(type,body){return new Uint8Array([type,...mqttEncodeLength(body.length),...body])}
+class SyncBrokerClient{
+ constructor(broker,generation){
+  this.broker=broker;this.generation=generation;this.ws=null;this.connected=false;
+  this.buffer=new Uint8Array(0);this.backoff=2000;this.reconnectTimer=null;this.pingTimer=null;
+ }
+ connect(){
+  if(this.generation!==syncGeneration)return;
+  let ws;
+  try{ws=new WebSocket(this.broker.url,'mqtt')}catch(e){this.scheduleReconnect();return}
+  this.ws=ws;ws.binaryType='arraybuffer';
+  ws.onopen=()=>{
+   if(this.generation!==syncGeneration)return;
+   const clientId='cement-'+syncClientId.slice(0,12)+'-'+Math.random().toString(36).slice(2,8);
+   const body=[...mqttString('MQTT'),4,2,0,45,...mqttString(clientId)];
+   try{ws.send(mqttPacket(0x10,body))}catch(e){}
+  };
+  ws.onmessage=event=>{this.onData(new Uint8Array(event.data))};
+  ws.onerror=()=>{try{ws.close()}catch(e){}};
+  ws.onclose=()=>{
+   this.connected=false;clearInterval(this.pingTimer);syncRefreshStatus();
+   if(this.generation===syncGeneration)this.scheduleReconnect();
+  };
+ }
+ scheduleReconnect(){
+  clearTimeout(this.reconnectTimer);
+  this.reconnectTimer=setTimeout(()=>this.connect(),this.backoff);
+  this.backoff=Math.min(this.backoff*2,30000);
+ }
+ send(bytes){if(this.ws&&this.ws.readyState===1){try{this.ws.send(bytes);return true}catch(e){}}return false}
+ subscribe(){
+  const body=[0,1,...mqttString(syncTopicBase+'/player/+'),0];
+  this.send(mqttPacket(0x82,body));
+ }
+ publishLatest(){
+  if(!this.connected||!syncLatestEnvelope)return;
+  const payload=new TextEncoder().encode(syncLatestEnvelope);
+  const body=[...mqttString(syncTopicBase+'/player/'+syncClientId),...payload];
+  this.send(mqttPacket(0x31,body)); // PUBLISH, QoS 0, retain
+ }
+ onData(chunk){
+  const merged=new Uint8Array(this.buffer.length+chunk.length);
+  merged.set(this.buffer);merged.set(chunk,this.buffer.length);this.buffer=merged;
+  while(this.buffer.length>=2){
+   let pos=1,remaining=0,multiplier=1,complete=false;
+   while(pos<this.buffer.length&&pos<=5){
+    const b=this.buffer[pos++];remaining+=(b&127)*multiplier;
+    if(!(b&128)){complete=true;break}
+    multiplier*=128;
+   }
+   if(!complete)return;
+   if(this.buffer.length<pos+remaining)return;
+   const header=this.buffer[0],body=this.buffer.slice(pos,pos+remaining);
+   this.buffer=this.buffer.slice(pos+remaining);
+   this.onPacket(header,body);
+  }
+ }
+ onPacket(header,body){
+  const type=header>>4;
+  if(type===2){ // CONNACK
+   if(body.length>=2&&body[1]===0){
+    this.connected=true;this.backoff=2000;
+    this.subscribe();this.publishLatest();syncRefreshStatus();
+    clearInterval(this.pingTimer);
+    this.pingTimer=setInterval(()=>this.send(new Uint8Array([0xc0,0])),30000);
+   }else if(this.ws)this.ws.close();
+  }else if(type===3){ // PUBLISH
+   if(body.length<2)return;
+   const topicLength=(body[0]<<8)|body[1];
+   let offset=2+topicLength;
+   const qos=(header>>1)&3;
+   if(qos>0)offset+=2;
+   if(offset>=body.length)return; // empty retained = cleared
+   const payload=body.slice(offset);
+   if(payload.length>8192)return;
+   handleSyncEnvelope(new TextDecoder().decode(payload));
+  }
+ }
+}
+async function encryptSyncPayload(playerRecord){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const plain=new TextEncoder().encode(JSON.stringify({v:1,clientId:syncClientId,sessionId:syncSessionId,joinedAt:syncJoinedAt,player:playerRecord}));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},syncKey,plain);
+ return JSON.stringify({v:1,iv:bytesToB64url(iv),ct:bytesToB64url(new Uint8Array(cipher))});
+}
+async function handleSyncEnvelope(envelopeText){
+ if(!syncKey||syncSeenEnvelopes.has(envelopeText))return;
+ syncSeenEnvelopes.add(envelopeText);
+ if(syncSeenEnvelopes.size>300)syncSeenEnvelopes.clear();
+ let data;
+ try{
+  const envelope=JSON.parse(envelopeText);
+  if(!envelope||envelope.v!==1)return;
+  const plain=await crypto.subtle.decrypt(
+   {name:'AES-GCM',iv:b64urlToBytes(envelope.iv)},syncKey,b64urlToBytes(envelope.ct));
+  data=JSON.parse(new TextDecoder().decode(plain));
+ }catch(e){return}
+ if(!data||data.v!==1||!/^[a-f0-9]{16,64}$/.test(String(data.clientId||'')))return;
+ const incoming=normalizePlayer(data.player);
+ if(!incoming||incoming.code!==code)return;
+ if(nameKey(incoming.name)===nameKey(player))return; // never let a remote copy overwrite yourself
+ const now=Date.now();
+ if(incoming.at>now+300000||incoming.at<now-7*86400000)return;
+ const all=players();
+ const index=all.findIndex(x=>x.code===code&&nameKey(x.name)===nameKey(incoming.name));
+ // Join notification: fire once per new room session that started after
+ // (or just before) we entered — retained players who were already in
+ // the room, progress updates, reconnects and dual-broker duplicates
+ // must not re-toast. Legacy clients without a session fall back to
+ // first-seen player after the initial retained burst.
+ const sessionId=/^[a-f0-9]{16,64}$/.test(String(data.sessionId||''))?String(data.sessionId):'';
+ const joinedAt=clampNum(data.joinedAt,0,4102444800000);
+ let shouldNotifyJoin=false;
+ if(sessionId){
+  if(!syncSeenSessions.has(sessionId)){
+   syncSeenSessions.add(sessionId);
+   if(syncSeenSessions.size>300)syncSeenSessions.clear();
+   shouldNotifyJoin=joinedAt>0&&syncStartedAt>0&&joinedAt>=syncStartedAt-10000&&joinedAt<=now+300000;
+  }
+ }else{
+  shouldNotifyJoin=index===-1&&syncStartedAt>0&&now-syncStartedAt>5000;
+ }
+ if(index!==-1&&all[index].at>=incoming.at){
+  if(shouldNotifyJoin)notifyPlayerJoined(incoming.name);
+  return;
+ }
+ if(index===-1)all.push(incoming);else all[index]=incoming;
+ try{localStorage.setItem('cementPlayers',JSON.stringify(all))}catch(e){}
+ renderBoard();showShare();syncRefreshStatus();
+ if(shouldNotifyJoin)notifyPlayerJoined(incoming.name);
+}
+function queueSyncPublish(playerRecord,force){
+ if(!syncStarted)return;
+ if(!syncKey){syncPendingRecord=playerRecord;return}
+ const publish=async()=>{
+  try{
+   syncLatestEnvelope=await encryptSyncPayload(playerRecord);
+   syncClients.forEach(client=>client.publishLatest());
+  }catch(e){}
+ };
+ clearTimeout(syncPublishTimer);
+ if(force)publish();else syncPublishTimer=setTimeout(publish,700);
+}
+async function startRealtimeSync(){
+ const generation=++syncGeneration;
+ syncStarted=true;
+ syncStartedAt=Date.now();syncJoinedAt=syncStartedAt;
+ try{syncSessionId=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ catch(e){syncSessionId=''}
+ if(syncSessionId)syncSeenSessions.add(syncSessionId);
+ if(!window.crypto||!crypto.subtle||typeof WebSocket==='undefined'){
+  syncStatus('Live sync is unavailable in this browser — use the share link below.');
+  return;
+ }
+ syncStatus('🟡 Connecting live sync…');
+ try{
+  syncRoom=(await sha256Hex('cement-quiz-room-v1:'+code)).slice(0,32);
+  let browserId='';
+  try{browserId=localStorage.getItem('cementSyncBrowserId')||''}catch(e){}
+  if(!/^[a-f0-9]{32}$/.test(browserId)){
+   browserId=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+   try{localStorage.setItem('cementSyncBrowserId',browserId)}catch(e){}
+  }
+  syncClientId=(await sha256Hex(browserId+':'+nameKey(player))).slice(0,24);
+  syncKey=await deriveSyncKey(syncRoom);
+ }catch(e){
+  syncStatus('Live sync is unavailable in this browser — use the share link below.');
+  return;
+ }
+ if(generation!==syncGeneration)return;
+ syncTopicBase='cement-quiz/v1/'+syncRoom;
+ syncClients=SYNC_BROKERS.map(broker=>new SyncBrokerClient(broker,generation));
+ syncClients.forEach(client=>client.connect());
+ // Publish presence/progress recorded while the key was being derived.
+ if(syncPendingRecord){const pending=syncPendingRecord;syncPendingRecord=null;queueSyncPublish(pending,true)}
+ else if(typeof savePlayer==='function')savePlayer(true);
+}
+// REALTIME SYNC END
 // Import shared challenge from URL hash
 if(location.hash.startsWith('#challenge=')){try{let d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(11)))));code=normalizeCode(d.code);if(isValidCode(code))$('joinCode').value=code;let p=players();(Array.isArray(d.players)?d.players:[]).forEach(item=>{const imported=normalizePlayer(item);if(!imported)return;const existingIndex=p.findIndex(y=>y.code===imported.code&&nameKey(y.name)===nameKey(imported.name));if(existingIndex===-1)p.push(imported);else if(JSON.stringify(p[existingIndex])!==JSON.stringify(imported)&&confirm(t('overwrite')))p[existingIndex]=imported});localStorage.setItem('cementPlayers',JSON.stringify(p))}catch(e){}}
 setLanguage();
@@ -184,7 +508,7 @@ renderBoard();
 // Exam registry — add future exams here; filter UI reads this structure.
 const EXAMS=[{id:'final-2026',title:'Final 2026 — Cement Chemistry (Chm3101)',questions:24,essay:true,available:true},
 {id:'midterm',title:'Midterm',available:false},{id:'past-exams',title:'Past exams',available:false}];
-function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ (23 graded + 1 paper note) + Essay Q2';localStorage.setItem('cementExam',id)}
+function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ (23 graded + 1 paper note) + Essay Question (1)';localStorage.setItem('cementExam',id)}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').classList.remove('hidden')});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').classList.add('hidden')});

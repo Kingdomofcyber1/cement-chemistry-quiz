@@ -1,6 +1,6 @@
 # Cement Chemistry Quiz — Chm3101 / اختبار كيمياء الأسمنت
 
-Interactive Final 2026 quiz: 24 MCQ + Essay Q2 (Dry vs Wet), Study/Exam modes, timer, separate create/join friend-challenge flows, cryptographically random unambiguous challenge codes, share links, leaderboard with progress and gaps, and a persisted English/Arabic interface choice.
+Interactive Final 2026 quiz: 24 MCQ + Essay Q2 (Dry vs Wet), Study/Exam modes, timer, separate create/join friend-challenge flows, cryptographically random unambiguous challenge codes, share links, live code-only leaderboard sync (progress and gaps), English interface with Arabic/English explanations.
 
 اختبار تفاعلي لامتحان Final 2026: 24 سؤال اختيار من متعدد + سؤال مقالي، وضع مذاكرة/امتحان، مؤقّت، وإنشاء/دخول منفصلان لتحدي الأصدقاء، وأكواد عشوائية آمنة بحروف وأرقام واضحة، ولينك مشاركة ولوحة منافسة بالتقدم ونقاط الضعف، مع حفظ اختيار اللغة عربي/إنجليزي.
 
@@ -26,4 +26,4 @@ python3 -m http.server 8000
 Service workers require http(s) or localhost; opening the file directly still runs the quiz without offline install.
 
 ## Publish (GitHub Pages)
-Push this folder to a repository, then Settings → Pages → Deploy from branch → `main` / root. No build step, no backend; challenge results travel in the share-link hash and localStorage.
+Push this folder to a repository, then Settings → Pages → Deploy from branch → `main` / root. No build step and no account/backend to run. Live sync uses MQTT over secure WebSocket to the free public EMQX and HiveMQ brokers (dual-published, retained per player), with AES-GCM payloads keyed from the challenge code; only name/score/progress/time/gap topics are sent, never answers. Public brokers offer no uptime guarantee, so the share-link hash + localStorage remain as fallback.
