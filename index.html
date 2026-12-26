@@ -17,14 +17,13 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .qcard{scroll-margin-top:92px}
 .qcard.current{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45)}
 .qcard h2{outline:none}
-.qnav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
-.qnav button{flex:1 1 0;min-height:52px;font-weight:800;white-space:nowrap;overflow-wrap:normal}
-.qnav button:disabled{opacity:.4;cursor:not-allowed}
-.qnav .qpos{flex:0 0 auto;color:#cbd5e1;font-weight:700;white-space:nowrap}
-.sticky-nav{position:sticky;top:8px;z-index:50;display:flex;gap:10px;align-items:center;background:rgba(17,24,39,.96);border:1px solid #475569;border-radius:14px;padding:10px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.sticky-nav button{flex:1 1 0;min-height:52px;font-weight:800;white-space:nowrap;overflow-wrap:normal;padding-inline:8px}
-.sticky-nav button:disabled{opacity:.4;cursor:not-allowed}
-.sticky-nav .qpos{flex:0 0 auto;color:#f1f5f9;font-weight:800;white-space:nowrap;text-align:center}
+.qnav,.sticky-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;width:100%;max-width:100%;min-width:0}
+.qnav{margin-top:14px}
+.qnav button,.sticky-nav button{width:100%;min-width:0;min-height:52px;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;overflow:hidden;text-overflow:clip;padding-inline:4px}
+.qnav button:disabled,.sticky-nav button:disabled{opacity:.4;cursor:not-allowed}
+.qnav .qpos,.sticky-nav .qpos{min-width:0;color:#cbd5e1;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;text-align:center;justify-self:center}
+.sticky-nav{position:sticky;top:8px;z-index:50;background:rgba(17,24,39,.96);border:1px solid #475569;border-radius:14px;padding:10px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sticky-nav .qpos{color:#f1f5f9}
 .card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
 h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:break-word}
 h1{font-size:clamp(1.45rem,7vw,2.25rem);line-height:1.2;min-width:0}
