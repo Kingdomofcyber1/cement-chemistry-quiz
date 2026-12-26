@@ -1,13 +1,41 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1120"><meta name="description" content="Cement Chemistry Chm3101 interactive exam quiz with friend challenges and Arabic/English explanations.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Cement Quiz">
 <title>Cement Chemistry Chm3101 — Final 2026 Interactive Quiz</title>
-<style>body{font-family:system-ui,Cairo,sans-serif;background:#0b1120;color:#f1f5f9;margin:0}.wrap{max-width:960px;margin:auto;padding:16px}.card{background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0}button,input{font:inherit;border-radius:10px;padding:10px 14px}button{background:#059669;color:#fff;border:0;cursor:pointer}button.alt{background:#334155}input{background:#020617;color:#fff;border:1px solid #475569;width:100%;box-sizing:border-box}.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#020617;border:1px solid #475569}.opt.correct{background:#064e3b}.opt.wrong{background:#7f1d1d}.opt.sel{background:#0c4a6e}.ar{direction:rtl;text-align:right;font-family:Cairo,system-ui}.grid{display:grid;grid-template-columns:repeat(auto-fill,42px);gap:6px}.grid button{background:#1e293b;padding:8px 0}.grid .ok{background:#065f46}.grid .bad{background:#991b1b}.hidden{display:none}table{width:100%;border-collapse:collapse}td,th{border:1px solid #334155;padding:8px;text-align:left}.bar{height:10px;background:#1e293b;border-radius:99px}.bar i{display:block;height:100%;background:#10b981;border-radius:99px}</style></head>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+body{font-family:system-ui,Cairo,sans-serif;background:#0b1120;color:#f1f5f9;overflow-wrap:break-word}
+img,svg,video,canvas{max-width:100%;height:auto}
+.wrap{width:100%;max-width:960px;margin-inline:auto;padding:16px}
+.card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
+h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:anywhere}
+h1{font-size:clamp(1.45rem,7vw,2.25rem);line-height:1.2;min-width:0}
+button,input,select{font:inherit;max-width:100%;min-width:0;border-radius:10px;padding:10px 14px}
+button{background:#059669;color:#fff;border:0;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+button.alt{background:#334155}
+input,select{display:block;width:100%;background:#020617;color:#fff;border:1px solid #475569;text-overflow:ellipsis}
+label{display:block;max-width:100%;min-width:0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#020617;border:1px solid #475569}
+.opt.correct{background:#064e3b}.opt.wrong{background:#7f1d1d}.opt.sel{background:#0c4a6e}
+.ar{direction:rtl;text-align:right;font-family:Cairo,system-ui}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+.grid button{min-width:0;background:#1e293b;padding:8px 2px}
+.grid .ok{background:#065f46}.grid .bad{background:#991b1b}
+.hidden{display:none}
+table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;-webkit-overflow-scrolling:touch}
+td,th{border:1px solid #334155;padding:8px;text-align:left;min-width:0}
+.bar{height:10px;background:#1e293b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#10b981;border-radius:99px}
+a{overflow-wrap:anywhere;word-break:break-word}
+#share,#share2,#board,#exp,#results{max-width:100%;min-width:0;overflow-wrap:anywhere}
+@media(min-width:640px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}table{display:table}}
+@media(max-width:480px){.wrap{padding:10px}.card{padding:14px;border-radius:14px}button{padding:10px 11px}}
+</style></head>
 <body><div class="wrap">
-<header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1><div aria-label="Language / اللغة"><button type="button" data-lang-btn="en" onclick="setLanguage('en')">English</button> <button type="button" class="alt" data-lang-btn="ar" onclick="setLanguage('ar')">العربية</button></div></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
+<header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1><div aria-label="Language / اللغة"><button type="button" data-lang-btn="en" onclick="setLanguage('en')">English</button> <button type="button" class="alt" data-lang-btn="ar" onclick="setLanguage('ar')">العربية</button></div></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
 <p>Score <b id="score">0/23</b> · Timer <b id="timer">00:00</b> · <span id="who"></span></p><div class="bar"><i id="prog" style="width:4%"></i></div></header>
 
 <section class="card" aria-label="Exam filter"><label><span data-i18n="exam">Exam</span>
