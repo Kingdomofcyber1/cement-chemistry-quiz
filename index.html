@@ -12,7 +12,7 @@ body{font-family:system-ui,Cairo,sans-serif;background:#0b1120;color:#f1f5f9;ove
 img,svg,video,canvas{max-width:100%;height:auto}
 .wrap{width:100%;max-width:960px;margin-inline:auto;padding:16px}
 .card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
-h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:anywhere}
+h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:break-word}
 h1{font-size:clamp(1.45rem,7vw,2.25rem);line-height:1.2;min-width:0}
 button,input,select{font:inherit;max-width:100%;min-width:0;min-height:48px;border-radius:10px;padding:12px 14px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 button{background:#047857;color:#fff;border:0;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
@@ -32,8 +32,23 @@ td,th{border:1px solid #334155;padding:8px;text-align:left;min-width:0}
 a{overflow-wrap:anywhere;word-break:break-word}
 #share,#share2,#board,#exp,#results{max-width:100%;min-width:0;overflow-wrap:anywhere}
 @media(min-width:640px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}table{display:table}}
-@media(max-width:480px){.wrap{padding:8px}.card{padding:12px;border-radius:14px;margin:10px 0}button{padding:11px}h1{margin:4px 0 8px}h2,h3{margin:8px 0}p{margin:8px 0}select{font-size:.95rem}}
+@media(max-width:480px){.wrap{padding:8px}.card{padding:12px;border-radius:14px;margin:10px 0}button{padding:11px}h1{margin:4px 0 8px}h2,h3{margin:8px 0}p{margin:8px 0}select{font-size:.85rem;padding-left:8px}}
 .slide-ref{display:block;margin:12px 0;padding:12px 14px;border:2px solid #f59e0b;background:#451a03;color:#fff7ed;border-radius:12px;font-size:1rem;line-height:1.5}.slide-ref a{color:#fde68a;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
+/* Leaderboard: stacked player cards (no table, no letter-by-letter breaking) */
+.board-cards{display:grid;gap:12px;width:100%;min-width:0}
+.player-card{background:#020617;border:1px solid #334155;border-radius:14px;padding:14px;min-width:0}
+.player-head{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:12px}
+.player-rank{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#047857;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.player-name{font-size:1.15rem;font-weight:800;min-width:0;overflow-wrap:break-word;word-break:normal}
+.player-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.player-stat{background:#111827;border:1px solid #1e293b;border-radius:10px;padding:10px 8px;text-align:center;min-width:0}
+.player-stat .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;white-space:nowrap}
+.player-stat .value{display:block;margin-top:4px;font-size:1.05rem;font-weight:800;color:#f8fafc;white-space:nowrap}
+.player-gaps{margin-top:12px;min-width:0}
+.player-gaps .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.gap-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.gap-chip{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:5px 10px;font-size:.85rem;line-height:1.35;overflow-wrap:break-word;word-break:normal}
+.gaps-none{color:#94a3b8}
 </style></head>
 <body><div class="wrap">
 <header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
@@ -107,7 +122,7 @@ function savePlayer(){let p=players().filter(x=>!(x.code===code&&nameKey(x.name)
 function shareLink(){let payload=btoa(unescape(encodeURIComponent(JSON.stringify({code,players:players().filter(p=>p.code===code)}))));return location.href.split('#')[0]+'#challenge='+payload}
 let currentShareLink='';
 function copyShareLink(){if(currentShareLink&&navigator.clipboard)navigator.clipboard.writeText(currentShareLink)}
-function showShare(){if(!code)return;currentShareLink=shareLink();const html=`${esc(t('challengeCodeLabel'))}: <bdi dir="ltr"><b>${esc(code)}</b></bdi><br><a style="color:#6ee7b7" href="${esc(currentShareLink)}">${esc(currentShareLink)}</a> <button type="button" onclick="copyShareLink()">${esc(t('copyLink'))}</button>`;$('share').innerHTML=$('share2').innerHTML=html}
+function showShare(){if(!code)return;currentShareLink=shareLink();const html=`${esc(t('challengeCodeLabel'))}: <bdi dir="ltr"><b>${esc(code)}</b></bdi><br><a style="color:#6ee7b7" href="${esc(currentShareLink)}">Open challenge link</a> <button type="button" onclick="copyShareLink()">${esc(t('copyLink'))}</button>`;$('share').innerHTML=$('share2').innerHTML=html}
 function begin(){player=normalizeName(player);code=normalizeCode(code);if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));$('start').classList.add('hidden');$('quiz').classList.remove('hidden');$('who').innerHTML=`<bdi>${esc(player)}</bdi> · <bdi dir="ltr">${esc(code)}</bdi>`;showShare();render();clearInterval(timer);timer=setInterval(()=>{if(!finished){sec++;$('timer').textContent=fmt(sec)}},1000)}
 function createChallenge(){player=normalizeName($('createName').value);if(!player)return alert(t('enterName'));try{const used=new Set(players().map(p=>p.code));do{code=generateChallengeCode()}while(used.has(code))}catch(e){return alert(t('cryptoUnavailable'))}begin()}
 function joinChallenge(){player=normalizeName($('joinName').value);code=normalizeCode($('joinCode').value);$('joinName').value=player;$('joinCode').value=code;if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));if(!confirmOverwrite(player,code))return;begin()}
@@ -130,7 +145,7 @@ return `<article id="q-${qi}" class="card"><h2>${bdi(q.q)}${q.note?' ⚠️ Pape
 $('grid').innerHTML=questions.map((qq,i)=>`<button class="${ans[i]===null?'':qq.correct===-1?'':ans[i]===qq.correct&&(mode==='study'||finished)?'ok':mode==='study'||finished?'bad':''}" onclick="goTo(${i})">${i+1}</button>`).join('');
 renderBoard()}
 function renderBoard(){let p=players().filter(x=>!code||x.code===code).sort((a,b)=>b.score-a.score||a.time-b.time);
-$('board').innerHTML=p.length?`<table><tr><th>Name</th><th>Score</th><th>Progress</th><th>Time</th><th>Gaps</th></tr>${p.map(x=>`<tr><td><bdi>${esc(x.name)}</bdi></td><td>${x.score}/23</td><td>${x.answered}/24</td><td>${fmt(x.time)}</td><td>${x.gaps.length?x.gaps.map(bdi).join(', '):'—'}</td></tr>`).join('')}</table>`:'No players yet.'}
+$('board').innerHTML=p.length?`<div class="board-cards">${p.map((x,i)=>`<article class="player-card"><div class="player-head"><span class="player-rank">${i+1}</span><span class="player-name"><bdi>${esc(x.name)}</bdi></span></div><div class="player-stats"><div class="player-stat"><span class="label">Score</span><span class="value">${x.score}/23</span></div><div class="player-stat"><span class="label">Progress</span><span class="value">${x.answered}/24</span></div><div class="player-stat"><span class="label">Time</span><span class="value">${fmt(x.time)}</span></div></div><div class="player-gaps"><span class="label">Gaps to review</span>${x.gaps.length?`<div class="gap-chips">${x.gaps.map(g=>`<span class="gap-chip">${bdi(g)}</span>`).join('')}</div>`:'<span class="gaps-none">No gaps yet — great job!</span>'}</div></article>`).join('')}</div>`:'No players yet.'}
 function finish(){finished=true;savePlayer();let sc=score();$('results').classList.remove('hidden');
 $('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · ${fmt(sec)}</h2>`+questions.map((q,i)=>`<div class="card"><b>${bdi(q.q)}</b><p>Your answer: ${ans[i]===null?'—':bdi(q.options[ans[i]])} · Correct answer: ${q.correct===-1?'Portland slag cement (missing option)':bdi(q.options[q.correct])}</p>${explanationHtml(q,ans[i])}</div>`).join('');render()}
 function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render()}
