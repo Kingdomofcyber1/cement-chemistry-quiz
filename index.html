@@ -35,14 +35,14 @@ a{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:480px){.wrap{padding:10px}.card{padding:14px;border-radius:14px}button{padding:10px 11px}}
 </style></head>
 <body><div class="wrap">
-<header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1><div aria-label="Language / اللغة"><button type="button" data-lang-btn="en" onclick="setLanguage('en')">English</button> <button type="button" class="alt" data-lang-btn="ar" onclick="setLanguage('ar')">العربية</button></div></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
+<header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
 <p>Score <b id="score">0/23</b> · Timer <b id="timer">00:00</b> · <span id="who"></span></p><div class="bar"><i id="prog" style="width:4%"></i></div></header>
 
 <section class="card" aria-label="Exam filter"><label><span data-i18n="exam">Exam</span>
 <select id="examFilter" onchange="filterExam(this.value)" style="width:100%;padding:10px;border-radius:10px;background:#020617;color:#fff;border:1px solid #475569">
 <option value="final-2026" selected>Final 2026 — Cement Chemistry (Chm3101)</option>
-<option value="midterm" disabled>Midterm — coming soon / قريبًا</option>
-<option value="past-exams" disabled>Past exams — coming soon / امتحانات سابقة قريبًا</option>
+<option value="midterm" disabled>Midterm — coming soon</option>
+<option value="past-exams" disabled>Past exams — coming soon</option>
 </select></label>
 <p id="examMeta">24 MCQ + Essay Q2 · Study/Exam modes · Friend challenge</p>
 <p><button id="installBtn" class="alt hidden" data-i18n="install">Install app</button></p>
@@ -63,11 +63,11 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Q2 (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
 <div id="grid" class="grid" style="margin-top:12px"></div></div>
 
-<section id="qcard" class="card"><h2 id="qtext"></h2><div id="opts"></div><div id="exp"></div>
-<p><button type="button" class="alt" onclick="move(-1)" data-i18n="previous">← Previous</button> <button type="button" onclick="move(1)" data-i18n="next">Next →</button> <button type="button" onclick="finish()" data-i18n="finish">Finish & Results</button></p></section>
+<section id="qlist"></section>
+<p><button type="button" onclick="finish()" data-i18n="finish">Finish &amp; Results</button></p>
 
 <section id="essay" class="card hidden"><h2>Essay Q2 — Compare Dry vs Wet Process (12 marks)</h2>
-<table><tr><th>Point</th><th>Dry / الجافة</th><th>Wet / الرطبة</th></tr>
+<table><tr><th>Point</th><th>Dry Process</th><th>Wet Process</th></tr>
 <tr><td>Adjust proportions</td><td>Difficult to adjust/control</td><td>Easy, better controlled in slurry basins</td></tr>
 <tr><td>Operation difficulty</td><td>Cumbersome, difficult, slow</td><td>Smoother mixing/homogenization</td></tr>
 <tr><td>Quality</td><td>Lower (Ch3 Slide13)</td><td>Higher, uniform (Ch3 Slide17)</td></tr>
@@ -83,11 +83,10 @@ const questions=[{"q": "1- plastic body that easily can be shaped and that harde
 let idx=0,ans=Array(24).fill(null),mode='study',finished=false,sec=0,timer=null,player='',code='';
 const $=id=>document.getElementById(id);
 const I18N={
-en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Q2 (12 Marks)',reset:'Reset',previous:'← Previous',next:'Next →',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'},
-ar:{subtitle:'اختبار تفاعلي + تحدي الأصدقاء + شرح عربي/إنجليزي ومرجع السلايدز',exam:'الامتحان',install:'تثبيت التطبيق',installHint:'التثبيت: كروم ⋮ ← تثبيت التطبيق · آيفون سفاري مشاركة ← إضافة إلى الشاشة الرئيسية',installed:'تم التثبيت ✓',start:'ابدأ',createTitle:'إنشاء تحدٍّ',yourName:'اسمك',createButton:'إنشاء التحدي وتوليد الكود',joinTitle:'ادخل تحدي صاحبك',challengeCode:'كود التحدي',codeHint:'الكود يستخدم حروفًا وأرقامًا واضحة فقط (بدون 0 و1 وI وL وO).',joinButton:'دخول التحدي',studyMode:'وضع المذاكرة',examMode:'وضع الامتحان',essayButton:'السؤال المقالي (12 درجة)',reset:'إعادة',previous:'← السابق',next:'التالي →',finish:'إنهاء والنتائج',leaderboard:'لوحة المنافسة',enterName:'اكتب اسمك.',enterCode:'اكتب كود تحدي صحيحًا مثل CEM-ABC234.',cryptoUnavailable:'توليد كود عشوائي آمن غير متاح في هذا المتصفح.',overwrite:'توجد نتيجة محفوظة بهذا الاسم في هذا التحدي. هل تريد استبدالها والبدء من جديد؟',resetConfirm:'هل تريد إعادة إجاباتك الحالية والمؤقّت؟',copyLink:'نسخ اللينك',challengeCodeLabel:'كود التحدي'}};
-let lang='en';try{const savedLang=localStorage.getItem('cementLang');if(savedLang==='ar'||savedLang==='en')lang=savedLang}catch(e){}
+en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Q2 (12 Marks)',reset:'Reset',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'}};
+let lang='en';
 function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
-function setLanguage(next,persist=true){if(next!=='ar'&&next!=='en')next='en';lang=next;if(persist){try{localStorage.setItem('cementLang',lang)}catch(e){}}document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});document.querySelectorAll('[data-lang-btn]').forEach(btn=>{const active=btn.dataset.langBtn===lang;btn.classList.toggle('alt',!active);btn.setAttribute('aria-pressed',String(active))});if(typeof showShare==='function'&&code)showShare()}
+function setLanguage(){lang='en';document.documentElement.lang='en';document.documentElement.dir='ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});if(typeof showShare==='function'&&code)showShare()}
 function normalizeName(value){return String(value||'').normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)}
 function nameKey(value){return normalizeName(value).toLocaleLowerCase()}
 const CODE_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // Excludes ambiguous 0, 1, I, L, O.
@@ -113,28 +112,30 @@ function createChallenge(){player=normalizeName($('createName').value);if(!playe
 function joinChallenge(){player=normalizeName($('joinName').value);code=normalizeCode($('joinCode').value);$('joinName').value=player;$('joinCode').value=code;if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));if(!confirmOverwrite(player,code))return;begin()}
 function setMode(m){mode=m;render()}
 function toggleEssay(){$('essay').classList.toggle('hidden')}
-function move(d){idx=Math.max(0,Math.min(23,idx+d));render()}
-function select(i){if(finished||(mode==='study'&&ans[idx]!==null))return;ans[idx]=i;savePlayer();render()}
-function render(){let q=questions[idx],a=ans[idx],show=(mode==='study'&&a!==null)||finished;
-$('qtext').innerHTML=bdi(q.q)+(q.note?' ⚠️ Paper note':'');$('prog').style.width=((idx+1)/24*100)+'%';
-let sc=score();$('score').textContent=(mode==='exam'&&!finished?'?':sc.s)+'/'+gradable;
-$('opts').innerHTML=q.options.map((o,i)=>`<button type="button" class="opt ${show?(i===q.correct?'correct':a===i?'wrong':''):a===i?'sel':''}" onclick="select(${i})">${bdi(o)} ${show&&i===q.correct?'✓':show&&a===i?'✕':''}</button>`).join('');
-$('exp').innerHTML=show?`<div class="card"><b>${q.correct===-1?'Paper note — not graded':a===q.correct?'Correct ✓':'Wrong ✕'}</b>
+function goTo(i){idx=i;document.getElementById('q-'+i)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function select(qi,i){if(finished||(mode==='study'&&ans[qi]!==null))return;idx=qi;ans[qi]=i;savePlayer();render()}
+function explanationHtml(q,a){return `<div class="card"><b>${q.correct===-1?'Paper note — not graded':a===q.correct?'Correct ✓':'Wrong ✕'}</b>
 <p><b>Why correct (EN):</b> ${bdi(q.why_en)}</p><p class="ar"><b>ليه صح (AR):</b> ${bdi(q.why_ar)}</p>
 <p><b>Slide:</b> ${bdi(q.slide)} · <b>Topic:</b> ${bdi(q.topic)}</p>
-<p><b>Why others wrong:</b></p><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_en[i])}</li>`).join('')}</ul>
-<div class="ar"><b>ليه الباقي غلط:</b><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_ar[i])}</li>`).join('')}</ul></div>
-<p><b>Memorize:</b> ${bdi(q.mem_en)}</p><p class="ar"><b>احفظ:</b> ${bdi(q.mem_ar)}</p></div>`:'';
-$('grid').innerHTML=questions.map((qq,i)=>`<button class="${ans[i]===null?'':qq.correct===-1?'':ans[i]===qq.correct&&(mode==='study'||finished)?'ok':mode==='study'||finished?'bad':''}" onclick="idx=${i};render()">${i+1}</button>`).join('');
+<p><b>Why the other options are wrong:</b></p><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_en[i])}</li>`).join('')}</ul>
+<div class="ar"><b>ليه باقي الاختيارات غلط:</b><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_ar[i])}</li>`).join('')}</ul></div>
+<p><b>Memorize:</b> ${bdi(q.mem_en)}</p><p class="ar"><b>احفظ:</b> ${bdi(q.mem_ar)}</p></div>`}
+function render(){
+let answered=ans.filter(a=>a!==null).length;
+$('prog').style.width=(answered/24*100)+'%';
+let sc=score();$('score').textContent=(mode==='exam'&&!finished?'?':sc.s)+'/'+gradable;
+$('qlist').innerHTML=questions.map((q,qi)=>{let a=ans[qi],show=(mode==='study'&&a!==null)||finished;
+return `<article id="q-${qi}" class="card"><h2>${bdi(q.q)}${q.note?' ⚠️ Paper note':''}</h2><div>${q.options.map((o,i)=>`<button type="button" class="opt ${show?(i===q.correct?'correct':a===i?'wrong':''):a===i?'sel':''}" onclick="select(${qi},${i})">${bdi(o)} ${show&&i===q.correct?'✓':show&&a===i?'✕':''}</button>`).join('')}</div>${show?explanationHtml(q,a):''}</article>`}).join('');
+$('grid').innerHTML=questions.map((qq,i)=>`<button class="${ans[i]===null?'':qq.correct===-1?'':ans[i]===qq.correct&&(mode==='study'||finished)?'ok':mode==='study'||finished?'bad':''}" onclick="goTo(${i})">${i+1}</button>`).join('');
 renderBoard()}
 function renderBoard(){let p=players().filter(x=>!code||x.code===code).sort((a,b)=>b.score-a.score||a.time-b.time);
-$('board').innerHTML=p.length?`<table><tr><th>Name</th><th>Score</th><th>Progress</th><th>Time</th><th>Gaps / نقاط الضعف</th></tr>${p.map(x=>`<tr><td><bdi>${esc(x.name)}</bdi></td><td>${x.score}/23</td><td>${x.answered}/24</td><td>${fmt(x.time)}</td><td>${x.gaps.length?x.gaps.map(bdi).join(', '):'—'}</td></tr>`).join('')}</table>`:'No players yet.'}
+$('board').innerHTML=p.length?`<table><tr><th>Name</th><th>Score</th><th>Progress</th><th>Time</th><th>Gaps</th></tr>${p.map(x=>`<tr><td><bdi>${esc(x.name)}</bdi></td><td>${x.score}/23</td><td>${x.answered}/24</td><td>${fmt(x.time)}</td><td>${x.gaps.length?x.gaps.map(bdi).join(', '):'—'}</td></tr>`).join('')}</table>`:'No players yet.'}
 function finish(){finished=true;savePlayer();let sc=score();$('results').classList.remove('hidden');
-$('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · ${fmt(sec)}</h2>`+questions.map((q,i)=>`<div class="card"><b>${bdi(q.q)}</b><p>Your: ${ans[i]===null?'—':bdi(q.options[ans[i]])} · Correct: ${q.correct===-1?'Portland slag cement (missing)':bdi(q.options[q.correct])}</p><p>${bdi(q.why_en)}</p><p class="ar">${bdi(q.why_ar)}</p><p>Slide: ${bdi(q.slide)} · Memorize: ${bdi(q.mem_en)}</p><p class="ar">احفظ: ${bdi(q.mem_ar)}</p></div>`).join('');render()}
+$('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · ${fmt(sec)}</h2>`+questions.map((q,i)=>`<div class="card"><b>${bdi(q.q)}</b><p>Your answer: ${ans[i]===null?'—':bdi(q.options[ans[i]])} · Correct answer: ${q.correct===-1?'Portland slag cement (missing option)':bdi(q.options[q.correct])}</p>${explanationHtml(q,ans[i])}</div>`).join('');render()}
 function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render()}
 // Import shared challenge from URL hash
 if(location.hash.startsWith('#challenge=')){try{let d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(11)))));code=normalizeCode(d.code);if(isValidCode(code))$('joinCode').value=code;let p=players();(Array.isArray(d.players)?d.players:[]).forEach(item=>{const imported=normalizePlayer(item);if(!imported)return;const existingIndex=p.findIndex(y=>y.code===imported.code&&nameKey(y.name)===nameKey(imported.name));if(existingIndex===-1)p.push(imported);else if(JSON.stringify(p[existingIndex])!==JSON.stringify(imported)&&confirm(t('overwrite')))p[existingIndex]=imported});localStorage.setItem('cementPlayers',JSON.stringify(p))}catch(e){}}
-setLanguage(lang,false);
+setLanguage();
 renderBoard();
 // Exam registry — add future exams here; filter UI reads this structure.
 const EXAMS=[{id:'final-2026',title:'Final 2026 — Cement Chemistry (Chm3101)',questions:24,essay:true,available:true},
