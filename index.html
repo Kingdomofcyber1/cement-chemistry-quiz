@@ -8,9 +8,23 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:system-ui,Cairo,sans-serif;background:#0b1120;color:#f1f5f9;overflow-wrap:break-word}
 img,svg,video,canvas{max-width:100%;height:auto}
-.wrap{width:100%;max-width:960px;margin-inline:auto;padding:16px}
+.wrap{width:100%;max-width:860px;margin-inline:auto;padding:16px}
+/* Next/Previous navigation: land on the question card top, below the sticky bar */
+.qcard{scroll-margin-top:92px}
+.qcard.current{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.qcard h2{outline:none}
+.qnav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.qnav button{flex:1 1 0;min-height:52px;font-weight:800;white-space:nowrap;overflow-wrap:normal}
+.qnav button:disabled{opacity:.4;cursor:not-allowed}
+.qnav .qpos{flex:0 0 auto;color:#cbd5e1;font-weight:700;white-space:nowrap}
+.sticky-nav{position:sticky;top:8px;z-index:50;display:flex;gap:10px;align-items:center;background:rgba(17,24,39,.96);border:1px solid #475569;border-radius:14px;padding:10px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.sticky-nav button{flex:1 1 0;min-height:52px;font-weight:800;white-space:nowrap;overflow-wrap:normal;padding-inline:8px}
+.sticky-nav button:disabled{opacity:.4;cursor:not-allowed}
+.sticky-nav .qpos{flex:0 0 auto;color:#f1f5f9;font-weight:800;white-space:nowrap;text-align:center}
 .card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
 h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:break-word}
 h1{font-size:clamp(1.45rem,7vw,2.25rem);line-height:1.2;min-width:0}
@@ -24,7 +38,7 @@ label{display:block;max-width:100%;min-width:0}
 .ar{direction:rtl;text-align:right;font-family:Cairo,system-ui}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
 .grid button{min-width:0;min-height:44px;background:#334155;color:#fff;padding:8px 2px}
-.grid .ok{background:#065f46}.grid .bad{background:#991b1b}
+.grid .ok{background:#065f46}.grid .bad{background:#991b1b}.grid .answered{background:#0c4a6e}.grid .note{background:#92400e;color:#fff7ed}
 .hidden{display:none}
 table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;-webkit-overflow-scrolling:touch}
 td,th{border:1px solid #334155;padding:8px;text-align:left;min-width:0}
@@ -33,7 +47,8 @@ a{overflow-wrap:anywhere;word-break:break-word}
 #share,#share2,#board,#exp,#results{max-width:100%;min-width:0;overflow-wrap:anywhere}
 @media(min-width:640px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}table{display:table}}
 @media(max-width:480px){.wrap{padding:8px}.card{padding:12px;border-radius:14px;margin:10px 0}button{padding:11px}h1{margin:4px 0 8px}h2,h3{margin:8px 0}p{margin:8px 0}select{font-size:.85rem;padding-left:8px}}
-.slide-ref{display:block;margin:12px 0;padding:12px 14px;border:2px solid #f59e0b;background:#451a03;color:#fff7ed;border-radius:12px;font-size:1rem;line-height:1.5}.slide-ref a{color:#fde68a;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
+@media(max-width:379px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid button{min-height:48px;font-size:1rem}select{font-size:.8rem}}
+.slide-ref{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0;padding:12px 14px;border:2px solid #f59e0b;background:#451a03;color:#fff7ed;border-radius:12px;font-size:1rem;line-height:1.5;clear:both}.slide-ref a{color:#fde68a;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
 /* Leaderboard: stacked player cards (no table, no letter-by-letter breaking) */
 .board-cards{display:grid;gap:12px;width:100%;min-width:0}
 .player-card{background:#020617;border:1px solid #334155;border-radius:14px;padding:14px;min-width:0}
@@ -56,7 +71,7 @@ a{overflow-wrap:anywhere;word-break:break-word}
 
 <section class="card" aria-label="Exam filter"><label><span data-i18n="exam">Exam</span>
 <select id="examFilter" onchange="filterExam(this.value)" style="width:100%;min-height:48px;padding:12px 36px 12px 12px;border-radius:10px;background:#020617;color:#fff;border:1px solid #475569">
-<option value="final-2026" selected>Final 2026 — Cement (Chm3101)</option>
+<option value="final-2026" selected>Final 2026 · Chm3101</option>
 <option value="midterm" disabled>Midterm — coming soon</option>
 <option value="past-exams" disabled>Past exams — coming soon</option>
 </select></label>
@@ -79,6 +94,7 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Q2 (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
 <div id="grid" class="grid" style="margin-top:12px"></div></div>
 
+<nav class="sticky-nav" aria-label="Question navigation"><button type="button" class="alt" id="prevBtn" onclick="prevQuestion()">← Previous</button><span class="qpos" id="qPos">Question 1 / 24</span><button type="button" id="nextBtn" onclick="nextQuestion()">Next →</button></nav>
 <section id="qlist"></section>
 <p><button type="button" onclick="finish()" data-i18n="finish">Finish &amp; Results</button></p>
 
@@ -126,29 +142,41 @@ function showShare(){if(!code)return;currentShareLink=shareLink();const html=`${
 function begin(){player=normalizeName(player);code=normalizeCode(code);if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));$('start').classList.add('hidden');$('quiz').classList.remove('hidden');$('who').innerHTML=`<bdi>${esc(player)}</bdi> · <bdi dir="ltr">${esc(code)}</bdi>`;showShare();render();clearInterval(timer);timer=setInterval(()=>{if(!finished){sec++;$('timer').textContent=fmt(sec)}},1000)}
 function createChallenge(){player=normalizeName($('createName').value);if(!player)return alert(t('enterName'));try{const used=new Set(players().map(p=>p.code));do{code=generateChallengeCode()}while(used.has(code))}catch(e){return alert(t('cryptoUnavailable'))}begin()}
 function joinChallenge(){player=normalizeName($('joinName').value);code=normalizeCode($('joinCode').value);$('joinName').value=player;$('joinCode').value=code;if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));if(!confirmOverwrite(player,code))return;begin()}
-function setMode(m){mode=m;render()}
+function setMode(m){if(mode===m)return;mode=m;updateScore();refreshGridClasses();questions.forEach((q,qi)=>{if(ans[qi]!==null)updateCardState(qi)});const cur=document.getElementById('q-'+idx);if(cur)ensureExplanation(idx)}
 function toggleEssay(){$('essay').classList.toggle('hidden')}
-function goTo(i){idx=i;document.getElementById('q-'+i)?.scrollIntoView({behavior:'smooth',block:'start'})}
-function select(qi,i){if(finished||(mode==='study'&&ans[qi]!==null))return;idx=qi;ans[qi]=i;savePlayer();render()}
-function explanationHtml(q,a){return `<div class="card"><b>${q.correct===-1?'Paper note — not graded':a===q.correct?'Correct ✓':'Wrong ✕'}</b>
+function navOffset(){const bar=document.querySelector('.sticky-nav');return (bar?bar.getBoundingClientRect().height:64)+20}
+function updateNav(){const pos=$('qPos');if(pos)pos.textContent='Question '+(idx+1)+' / 24';const p=$('prevBtn'),n=$('nextBtn');if(p)p.disabled=idx<=0;if(n)n.disabled=idx>=23;document.querySelectorAll('.qcard').forEach((c,i)=>c.classList.toggle('current',i===idx))}
+function goTo(i){idx=Math.max(0,Math.min(23,i));const el=document.getElementById('q-'+idx);updateNav();if(!el)return;ensureExplanation(idx);const top=el.getBoundingClientRect().top+window.scrollY-navOffset();window.scrollTo({top:Math.max(0,top),behavior:'smooth'});const h=el.querySelector('h2');if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),450)}}
+function nextQuestion(){if(idx<23)goTo(idx+1)}
+function prevQuestion(){if(idx>0)goTo(idx-1)}
+let navObserver=null;
+function watchCurrent(){if(navObserver)navObserver.disconnect();if(!('IntersectionObserver' in window))return;navObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const i=Number(e.target.id.slice(2));if(!Number.isNaN(i)){ensureExplanation(i);if(i!==idx){idx=i;updateNav()}}}})},{rootMargin:'-100px 0px -65% 0px',threshold:0});document.querySelectorAll('.qcard').forEach(c=>navObserver.observe(c))}
+function select(qi,i){if(finished||(mode==='study'&&ans[qi]!==null))return;idx=qi;ans[qi]=i;savePlayer();updateCardState(qi);ensureExplanation(qi);updateScore();updateGridItem(qi);updateNav()}
+function explanationHtml(q,a){return `<div class="card"><b>${q.correct===-1?'⚠️ Paper note — Correct answer: Portland slag cement (missing from the paper options). Not graded: counts toward progress, score unchanged.':a===q.correct?'Correct ✓':'Wrong ✕'}</b>
 <p class="slide-ref">📚 <b>Slide reference:</b> ${bdi(q.slide)}<br><b>Topic:</b> ${bdi(q.topic)}<br><a href="https://drive.google.com/drive/folders/1B6cYwqA5e8Yb7-N3pPxOlZULOVL4Tzn5" target="_blank" rel="noopener">Open doctor slides on Drive ↗</a></p>
 <p><b>Why correct (EN):</b> ${bdi(q.why_en)}</p><p class="ar"><b>ليه صح (AR):</b> ${bdi(q.why_ar)}</p>
 <p><b>Why the other options are wrong:</b></p><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_en[i])}</li>`).join('')}</ul>
 <div class="ar"><b>ليه باقي الاختيارات غلط:</b><ul>${q.options.map((o,i)=>i===q.correct?'':`<li>${bdi(o)} — ${bdi(q.wrong_ar[i])}</li>`).join('')}</ul></div>
 <p><b>Memorize:</b> ${bdi(q.mem_en)}</p><p class="ar"><b>احفظ:</b> ${bdi(q.mem_ar)}</p></div>`}
+function shouldShow(qi){return (mode==='study'&&ans[qi]!==null)||finished}
+function updateScore(){let answered=ans.filter(a=>a!==null).length;$('prog').style.width=(answered/24*100)+'%';let sc=score();$('score').textContent=(mode==='exam'&&!finished?'?':sc.s)+'/'+gradable}
+function gridClass(i){const q=questions[i];if(ans[i]===null)return'';if(q.correct===-1)return'note';if(mode!=='study'&&!finished)return'answered';return ans[i]===q.correct?'ok':'bad'}
+function updateGridItem(i){const b=$('grid').children[i];if(b)b.className=gridClass(i)}
+function refreshGridClasses(){for(let i=0;i<24;i++)updateGridItem(i)}
+function cardHtml(q,qi){return `<h2>${bdi(q.q)}${q.note?' ⚠️ Paper note':''}</h2><div>${q.options.map((o,i)=>`<button type="button" class="opt" onclick="select(${qi},${i})">${bdi(o)}</button>`).join('')}</div><div class="exp-slot"></div><div class="qnav"><button type="button" class="alt" onclick="goTo(${qi-1})" ${qi===0?'disabled':''}>← Previous</button><span class="qpos">${qi+1} / 24</span><button type="button" onclick="goTo(${qi+1})" ${qi===23?'disabled':''}>Next →</button></div>`}
+function updateCardState(qi){const card=document.getElementById('q-'+qi);if(!card)return;const q=questions[qi],a=ans[qi],show=shouldShow(qi);card.querySelectorAll('.opt').forEach((btn,i)=>{btn.classList.remove('correct','wrong','sel');let mark='';if(show&&q.correct!==-1){if(i===q.correct){btn.classList.add('correct');mark=' ✓'}else if(a===i){btn.classList.add('wrong');mark=' ✕'}}else if(a===i){btn.classList.add('sel')}const base=bdi(q.options[i]);if(btn.innerHTML!==base+mark)btn.innerHTML=base+mark});if(!show){const slot=card.querySelector('.exp-slot');if(slot&&slot.innerHTML){slot.innerHTML='';delete card.dataset.exp}}}
+function ensureExplanation(qi){const card=document.getElementById('q-'+qi);if(!card||!shouldShow(qi)||card.dataset.exp)return;const slot=card.querySelector('.exp-slot');if(!slot)return;slot.innerHTML=explanationHtml(questions[qi],ans[qi]);card.dataset.exp='1'}
 function render(){
-let answered=ans.filter(a=>a!==null).length;
-$('prog').style.width=(answered/24*100)+'%';
-let sc=score();$('score').textContent=(mode==='exam'&&!finished?'?':sc.s)+'/'+gradable;
-$('qlist').innerHTML=questions.map((q,qi)=>{let a=ans[qi],show=(mode==='study'&&a!==null)||finished;
-return `<article id="q-${qi}" class="card"><h2>${bdi(q.q)}${q.note?' ⚠️ Paper note':''}</h2><div>${q.options.map((o,i)=>`<button type="button" class="opt ${show?(i===q.correct?'correct':a===i?'wrong':''):a===i?'sel':''}" onclick="select(${qi},${i})">${bdi(o)} ${show&&i===q.correct?'✓':show&&a===i?'✕':''}</button>`).join('')}</div>${show?explanationHtml(q,a):''}</article>`}).join('');
-$('grid').innerHTML=questions.map((qq,i)=>`<button class="${ans[i]===null?'':qq.correct===-1?'':ans[i]===qq.correct&&(mode==='study'||finished)?'ok':mode==='study'||finished?'bad':''}" onclick="goTo(${i})">${i+1}</button>`).join('');
-renderBoard()}
+$('qlist').innerHTML=questions.map((q,qi)=>`<article id="q-${qi}" class="card qcard${qi===idx?' current':''}">${cardHtml(q,qi)}</article>`).join('');
+$('grid').innerHTML=questions.map((qq,i)=>`<button onclick="goTo(${i})">${i+1}</button>`).join('');
+questions.forEach((q,qi)=>{updateCardState(qi);updateGridItem(qi)});
+updateScore();updateNav();watchCurrent();renderBoard()}
 function renderBoard(){let p=players().filter(x=>!code||x.code===code).sort((a,b)=>b.score-a.score||a.time-b.time);
 $('board').innerHTML=p.length?`<div class="board-cards">${p.map((x,i)=>`<article class="player-card"><div class="player-head"><span class="player-rank">${i+1}</span><span class="player-name"><bdi>${esc(x.name)}</bdi></span></div><div class="player-stats"><div class="player-stat"><span class="label">Score</span><span class="value">${x.score}/23</span></div><div class="player-stat"><span class="label">Progress</span><span class="value">${x.answered}/24</span></div><div class="player-stat"><span class="label">Time</span><span class="value">${fmt(x.time)}</span></div></div><div class="player-gaps"><span class="label">Gaps to review</span>${x.gaps.length?`<div class="gap-chips">${x.gaps.map(g=>`<span class="gap-chip">${bdi(g)}</span>`).join('')}</div>`:'<span class="gaps-none">No gaps yet — great job!</span>'}</div></article>`).join('')}</div>`:'No players yet.'}
-function finish(){finished=true;savePlayer();let sc=score();$('results').classList.remove('hidden');
-$('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · ${fmt(sec)}</h2>`+questions.map((q,i)=>`<div class="card"><b>${bdi(q.q)}</b><p>Your answer: ${ans[i]===null?'—':bdi(q.options[ans[i]])} · Correct answer: ${q.correct===-1?'Portland slag cement (missing option)':bdi(q.options[q.correct])}</p>${explanationHtml(q,ans[i])}</div>`).join('');render()}
-function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render()}
+function finish(){finished=true;savePlayer();let sc=score();let answered=ans.filter(a=>a!==null).length;$('results').classList.remove('hidden');
+$('results').innerHTML=`<h2><bdi>${esc(player)}</bdi>: ${sc.s}/23 (${Math.round(sc.s/23*100)}%) · Wrong ${sc.w} · Answered ${answered}/24 · ${fmt(sec)}</h2><p>Review each question above — explanations (Arabic + English, slide reference, what to memorize) load as you scroll to them. Q19 is a paper note: the correct answer, Portland slag cement, is missing from the paper options, so it counts toward progress but is not graded.</p>`;
+updateScore();refreshGridClasses();questions.forEach((q,qi)=>updateCardState(qi));ensureExplanation(idx);renderBoard();$('results').scrollIntoView({behavior:'smooth',block:'start'})}
+function resetQuiz(){if(ans.some(a=>a!==null)&&!confirm(t('resetConfirm')))return;ans=Array(24).fill(null);idx=0;finished=false;sec=0;$('results').classList.add('hidden');render();goTo(0)}
 // Import shared challenge from URL hash
 if(location.hash.startsWith('#challenge=')){try{let d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(11)))));code=normalizeCode(d.code);if(isValidCode(code))$('joinCode').value=code;let p=players();(Array.isArray(d.players)?d.players:[]).forEach(item=>{const imported=normalizePlayer(item);if(!imported)return;const existingIndex=p.findIndex(y=>y.code===imported.code&&nameKey(y.name)===nameKey(imported.name));if(existingIndex===-1)p.push(imported);else if(JSON.stringify(p[existingIndex])!==JSON.stringify(imported)&&confirm(t('overwrite')))p[existingIndex]=imported});localStorage.setItem('cementPlayers',JSON.stringify(p))}catch(e){}}
 setLanguage();
