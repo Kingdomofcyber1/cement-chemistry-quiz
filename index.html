@@ -49,8 +49,8 @@ a{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:379px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid button{min-height:48px;font-size:1rem}select{font-size:.8rem}}
 .slide-ref{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:12px 0;padding:12px 14px;border:2px solid #f59e0b;background:#451a03;color:#fff7ed;border-radius:12px;font-size:1rem;line-height:1.5;clear:both}.slide-ref a{color:#fde68a;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
 
-/* Essay Question (1): visible at top; table becomes labelled cards on mobile */
-.essay-card{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.28);scroll-margin-top:16px}
+/* Essay Question (1): at the end after the MCQs; table becomes labelled cards on mobile */
+.essay-card{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.28);scroll-margin-top:96px}
 .essay-kicker{display:inline-block;background:#92400e;color:#fff7ed;border-radius:999px;padding:5px 11px;font-weight:800;font-size:.85rem}
 .essay-question{font-size:1.08rem;line-height:1.65}
 .essay-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #334155;border-radius:12px}
@@ -106,7 +106,7 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <option value="midterm" disabled>Midterm — coming soon</option>
 <option value="past-exams" disabled>Past exams — coming soon</option>
 </select></label>
-<p id="examMeta">24 MCQ (23 graded + 1 paper note) + Essay Question (1) · Study/Exam modes · Friend challenge</p>
+<p id="examMeta">24 MCQ (23 graded + 1 paper note) + Essay Question (1) at the end · Study/Exam modes · Friend challenge</p>
 <p><button id="installBtn" class="alt hidden" data-i18n="install">Install app</button></p>
 <p id="installHint" style="color:#cbd5e1" data-i18n="installHint">Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen</p></section>
 <section id="start" class="card"><h2 data-i18n="start">Start</h2>
@@ -122,9 +122,19 @@ a{overflow-wrap:anywhere;word-break:break-word}
 
 <main id="quiz" class="hidden">
 
+<div class="card"><button type="button" onclick="setMode('study')" data-i18n="studyMode">Study Mode</button> <button type="button" class="alt" onclick="setMode('exam')" data-i18n="examMode">Exam Mode</button>
+<button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Question ↓ at the end (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
+<div id="grid" class="grid" style="margin-top:12px"></div></div>
+
+<nav class="sticky-nav" aria-label="Question navigation"><button type="button" class="alt" id="prevBtn" onclick="prevQuestion()">← Previous</button><span class="qpos" id="qPos">Question 1 / 24</span><button type="button" id="nextBtn" onclick="nextQuestion()">Next →</button></nav>
+<section id="qlist"></section>
+
+<!-- Essay question: at the end, after all 24 MCQ questions -->
 <section id="essay" class="card essay-card" aria-labelledby="essayTitle">
-<span class="essay-kicker">Essay · 12 marks</span>
-<h2 id="essayTitle">Question (1)</h2>
+<span class="essay-kicker">Essay Question · <bdi dir="rtl" lang="ar">السؤال المقالي</bdi> · 12 marks</span>
+<h2 id="essayTitle">Essay Question (1) — <bdi dir="rtl" lang="ar">السؤال المقالي</bdi></h2>
+<p class="essay-question"><strong>This is the essay question, placed at the end after the 24 MCQ questions.</strong></p>
+<p class="essay-question" dir="rtl" lang="ar" style="text-align:right">ده السؤال المقالي، ومكانه في الآخر بعد أسئلة الاختيار من متعدد.</p>
 <p class="essay-question"><strong>1. In a table Compare between dry process and wet process,</strong><br>
 1-Ability to adjust the correct proportion, 2-the difficulties to do the operation, 3-the quality of the cement produced, 4-fuel consumption, 5-suitability for blended cements and 6-which including thick paste like cakes or a slurry</p>
 <p class="slide-ref">📚 <b>Slide references:</b> Chapter 3, Slide 13 (Dry Process quality) · Chapter 3, Slide 17 (Wet Process quality)<br><a href="https://drive.google.com/drive/folders/1B6cYwqA5e8Yb7-N3pPxOlZULOVL4Tzn5" target="_blank" rel="noopener">Open doctor slides on Drive ↗</a></p>
@@ -151,12 +161,6 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <p><b>احفظها كده:</b> الجافة = ضبط أصعب + تشغيل أبطأ + جودة أقل + وقود أقل + أنسب للمخلوط + cakes. الرطبة = ضبط أسهل + تجانس أعلى + جودة أعلى + وقود أكثر + slurry.</p>
 </div>
 </section>
-<div class="card"><button type="button" onclick="setMode('study')" data-i18n="studyMode">Study Mode</button> <button type="button" class="alt" onclick="setMode('exam')" data-i18n="examMode">Exam Mode</button>
-<button type="button" class="alt" onclick="toggleEssay()" data-i18n="essayButton">Essay Question (1) (12 Marks)</button> <button type="button" class="alt" onclick="resetQuiz()" data-i18n="reset">Reset</button>
-<div id="grid" class="grid" style="margin-top:12px"></div></div>
-
-<nav class="sticky-nav" aria-label="Question navigation"><button type="button" class="alt" id="prevBtn" onclick="prevQuestion()">← Previous</button><span class="qpos" id="qPos">Question 1 / 24</span><button type="button" id="nextBtn" onclick="nextQuestion()">Next →</button></nav>
-<section id="qlist"></section>
 <p><button type="button" onclick="finish()" data-i18n="finish">Finish &amp; Results</button></p>
 
 
@@ -169,7 +173,7 @@ const questions=[{"q": "1- plastic body that easily can be shaped and that harde
 let idx=0,ans=Array(24).fill(null),mode='study',finished=false,sec=0,timer=null,player='',code='';
 const $=id=>document.getElementById(id);
 const I18N={
-en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Question (1) (12 Marks)',reset:'Reset',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'}};
+en:{subtitle:'Interactive quiz + friend challenge + Arabic/English explanations and slide references',exam:'Exam',install:'Install app',installHint:'Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen',installed:'Installed ✓',start:'Start',createTitle:'Create a challenge',yourName:'Your name',createButton:'Create challenge & generate code',joinTitle:'Join a friend challenge',challengeCode:'Challenge code',codeHint:'Codes use unambiguous characters only (no 0, 1, I, L, or O).',joinButton:'Join challenge',studyMode:'Study Mode',examMode:'Exam Mode',essayButton:'Essay Question ↓ at the end (12 Marks)',reset:'Reset',finish:'Finish & Results',leaderboard:'Leaderboard',enterName:'Enter your name.',enterCode:'Enter a valid challenge code like CEM-ABC234.',cryptoUnavailable:'Secure random code generation is unavailable in this browser.',overwrite:'A saved result already exists for this name in this challenge. Overwrite it and start again?',resetConfirm:'Reset your current answers and timer?',copyLink:'Copy link',challengeCodeLabel:'Challenge code'}};
 let lang='en';
 function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
 function setLanguage(){lang='en';document.documentElement.lang='en';document.documentElement.dir='ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});if(typeof showShare==='function'&&code)showShare()}
@@ -198,7 +202,7 @@ function begin(){player=normalizeName(player);code=normalizeCode(code);if(!playe
 function createChallenge(){player=normalizeName($('createName').value);if(!player)return alert(t('enterName'));try{const used=new Set(players().map(p=>p.code));do{code=generateChallengeCode()}while(used.has(code))}catch(e){return alert(t('cryptoUnavailable'))}begin()}
 function joinChallenge(){player=normalizeName($('joinName').value);code=normalizeCode($('joinCode').value);$('joinName').value=player;$('joinCode').value=code;if(!player)return alert(t('enterName'));if(!isValidCode(code))return alert(t('enterCode'));if(!confirmOverwrite(player,code))return;begin()}
 function setMode(m){if(mode===m)return;mode=m;updateScore();refreshGridClasses();questions.forEach((q,qi)=>{if(ans[qi]!==null)updateCardState(qi)});const cur=document.getElementById('q-'+idx);if(cur)ensureExplanation(idx)}
-function toggleEssay(){$('essay').scrollIntoView({behavior:'smooth',block:'start'})}
+function toggleEssay(){const el=$('essay');if(!el)return;const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});const h=$('essayTitle');if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),reduce?0:500)}}
 function navOffset(){const bar=document.querySelector('.sticky-nav');return (bar?bar.getBoundingClientRect().height:64)+20}
 function updateNav(){const pos=$('qPos');if(pos)pos.textContent='Question '+(idx+1)+' / 24';const p=$('prevBtn'),n=$('nextBtn');if(p)p.disabled=idx<=0;if(n)n.disabled=idx>=23;document.querySelectorAll('.qcard').forEach((c,i)=>c.classList.toggle('current',i===idx))}
 let navLockUntil=0,navTarget=null,spyRaf=0;
@@ -540,7 +544,7 @@ renderBoard();
 // Exam registry — add future exams here; filter UI reads this structure.
 const EXAMS=[{id:'final-2026',title:'Final 2026 — Cement Chemistry (Chm3101)',questions:24,essay:true,available:true},
 {id:'midterm',title:'Midterm',available:false},{id:'past-exams',title:'Past exams',available:false}];
-function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ (23 graded + 1 paper note) + Essay Question (1)';localStorage.setItem('cementExam',id)}
+function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ (23 graded + 1 paper note) + Essay Question (1) at the end';localStorage.setItem('cementExam',id)}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').classList.remove('hidden')});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').classList.add('hidden')});
