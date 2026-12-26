@@ -17,11 +17,10 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .qcard{scroll-margin-top:92px}
 .qcard.current{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45)}
 .qcard h2{outline:none}
-.qnav,.sticky-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;width:100%;max-width:100%;min-width:0}
-.qnav{margin-top:14px}
-.qnav button,.sticky-nav button{width:100%;min-width:0;min-height:52px;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;overflow:hidden;text-overflow:clip;padding-inline:4px}
-.qnav button:disabled,.sticky-nav button:disabled{opacity:.4;cursor:not-allowed}
-.qnav .qpos,.sticky-nav .qpos{min-width:0;color:#cbd5e1;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;text-align:center;justify-self:center}
+.sticky-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;width:100%;max-width:100%;min-width:0}
+.sticky-nav button{width:100%;min-width:0;min-height:52px;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;overflow:hidden;text-overflow:clip;padding-inline:4px}
+.sticky-nav button:disabled{opacity:.4;cursor:not-allowed}
+.sticky-nav .qpos{min-width:0;color:#cbd5e1;font-weight:800;font-size:clamp(.82rem,3.8vw,1rem);white-space:nowrap;text-align:center;justify-self:center}
 .sticky-nav{position:sticky;top:8px;z-index:50;background:rgba(17,24,39,.96);border:1px solid #475569;border-radius:14px;padding:10px;margin:10px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .sticky-nav .qpos{color:#f1f5f9}
 .card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
@@ -252,7 +251,7 @@ function updateScore(){let answered=ans.filter(a=>a!==null).length;$('prog').sty
 function gridClass(i){const q=questions[i];if(ans[i]===null)return'';if(q.correct===-1)return'note';if(mode!=='study'&&!finished)return'answered';return ans[i]===q.correct?'ok':'bad'}
 function updateGridItem(i){const b=$('grid').children[i];if(b)b.className=gridClass(i)}
 function refreshGridClasses(){for(let i=0;i<24;i++)updateGridItem(i)}
-function cardHtml(q,qi){return `<h2>${bdi(q.q)}${q.note?' ⚠️ Paper note':''}</h2><div>${q.options.map((o,i)=>`<button type="button" class="opt" onclick="select(${qi},${i})">${bdi(o)}</button>`).join('')}</div><div class="focus-slot"></div><div class="exp-slot"></div><div class="qnav"><button type="button" class="alt" onclick="goTo(${qi-1})" ${qi===0?'disabled':''}>← Previous</button><span class="qpos">${qi+1} / 24</span><button type="button" onclick="goTo(${qi+1})" ${qi===23?'disabled':''}>Next →</button></div>`}
+function cardHtml(q,qi){return `<h2>${bdi(q.q)}${q.note?' ⚠️ Paper note':''}</h2><div>${q.options.map((o,i)=>`<button type="button" class="opt" onclick="select(${qi},${i})">${bdi(o)}</button>`).join('')}</div><div class="focus-slot"></div><div class="exp-slot"></div>`}
 function correctFocusHtml(q){if(q.correct===-1)return `<div class="correct-focus" role="status"><span class="tick">✓</span><span>Correct answer: Portland slag cement<small>Missing from the paper options — not graded, counts toward progress.</small></span></div>`;return `<div class="correct-focus" role="status"><span class="tick">✓</span><span>Correct answer: ${bdi(q.options[q.correct])}</span></div>`}
 function updateCardState(qi){const card=document.getElementById('q-'+qi);if(!card)return;const q=questions[qi],a=ans[qi],show=shouldShow(qi);card.querySelectorAll('.opt').forEach((btn,i)=>{btn.classList.remove('correct','wrong','sel','neutral');btn.removeAttribute('aria-current');let mark='';if(q.correct===-1){if(a===i){btn.classList.add('sel','neutral');mark=' • Your choice — not graded'}}else if(show){if(i===q.correct){btn.classList.add('correct');btn.setAttribute('aria-current','true');mark=' ✓ Correct'}else if(a===i){btn.classList.add('wrong');mark=' ✕ Your answer'}}else if(a===i){btn.classList.add('sel')}const base=bdi(q.options[i]);if(btn.innerHTML!==base+mark)btn.innerHTML=base+mark});
 const focus=card.querySelector('.focus-slot');if(focus){const html=show?correctFocusHtml(q):'';if(focus.innerHTML!==html)focus.innerHTML=html}
