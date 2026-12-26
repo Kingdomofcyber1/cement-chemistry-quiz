@@ -14,16 +14,16 @@ img,svg,video,canvas{max-width:100%;height:auto}
 .card{width:100%;max-width:100%;min-width:0;background:#111827;border:1px solid #334155;border-radius:16px;padding:18px;margin:14px 0;overflow:hidden}
 h1,h2,h3,p,li,td,th,label,span,b{overflow-wrap:anywhere}
 h1{font-size:clamp(1.45rem,7vw,2.25rem);line-height:1.2;min-width:0}
-button,input,select{font:inherit;max-width:100%;min-width:0;border-radius:10px;padding:10px 14px}
-button{background:#059669;color:#fff;border:0;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
-button.alt{background:#334155}
-input,select{display:block;width:100%;background:#020617;color:#fff;border:1px solid #475569;text-overflow:ellipsis}
+button,input,select{font:inherit;max-width:100%;min-width:0;min-height:48px;border-radius:10px;padding:12px 14px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+button{background:#047857;color:#fff;border:0;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+button.alt{background:#475569;color:#fff}
+input,select{display:block;width:100%;background:#020617;color:#fff;border:1px solid #64748b}select{white-space:normal;text-overflow:clip;padding-right:36px}
 label{display:block;max-width:100%;min-width:0}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#020617;border:1px solid #475569}
+.opt{display:block;width:100%;min-height:52px;text-align:left;margin:8px 0;background:#020617;color:#f8fafc;border:1px solid #64748b}
 .opt.correct{background:#064e3b}.opt.wrong{background:#7f1d1d}.opt.sel{background:#0c4a6e}
 .ar{direction:rtl;text-align:right;font-family:Cairo,system-ui}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
-.grid button{min-width:0;background:#1e293b;padding:8px 2px}
+.grid button{min-width:0;min-height:44px;background:#334155;color:#fff;padding:8px 2px}
 .grid .ok{background:#065f46}.grid .bad{background:#991b1b}
 .hidden{display:none}
 table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;-webkit-overflow-scrolling:touch}
@@ -32,21 +32,21 @@ td,th{border:1px solid #334155;padding:8px;text-align:left;min-width:0}
 a{overflow-wrap:anywhere;word-break:break-word}
 #share,#share2,#board,#exp,#results{max-width:100%;min-width:0;overflow-wrap:anywhere}
 @media(min-width:640px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}table{display:table}}
-@media(max-width:480px){.wrap{padding:10px}.card{padding:14px;border-radius:14px}button{padding:10px 11px}}
+@media(max-width:480px){.wrap{padding:8px}.card{padding:12px;border-radius:14px;margin:10px 0}button{padding:11px}h1{margin:4px 0 8px}h2,h3{margin:8px 0}p{margin:8px 0}select{font-size:.95rem}}
 </style></head>
 <body><div class="wrap">
 <header class="card"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;min-width:0;max-width:100%"><h1>Cement Chemistry (Chm3101) — Final Exam Jan 2026</h1></div><p data-i18n="subtitle">Interactive quiz + friend challenge + Arabic/English explanations and slide references</p>
 <p>Score <b id="score">0/23</b> · Timer <b id="timer">00:00</b> · <span id="who"></span></p><div class="bar"><i id="prog" style="width:4%"></i></div></header>
 
 <section class="card" aria-label="Exam filter"><label><span data-i18n="exam">Exam</span>
-<select id="examFilter" onchange="filterExam(this.value)" style="width:100%;padding:10px;border-radius:10px;background:#020617;color:#fff;border:1px solid #475569">
-<option value="final-2026" selected>Final 2026 — Cement Chemistry (Chm3101)</option>
+<select id="examFilter" onchange="filterExam(this.value)" style="width:100%;min-height:48px;padding:12px 36px 12px 12px;border-radius:10px;background:#020617;color:#fff;border:1px solid #475569">
+<option value="final-2026" selected>Final 2026 — Cement (Chm3101)</option>
 <option value="midterm" disabled>Midterm — coming soon</option>
 <option value="past-exams" disabled>Past exams — coming soon</option>
 </select></label>
-<p id="examMeta">24 MCQ + Essay Q2 · Study/Exam modes · Friend challenge</p>
+<p id="examMeta">24 MCQ (23 graded + 1 paper note) + Essay Q2 · Study/Exam modes · Friend challenge</p>
 <p><button id="installBtn" class="alt hidden" data-i18n="install">Install app</button></p>
-<p id="installHint" style="color:#94a3b8" data-i18n="installHint">Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen</p></section>
+<p id="installHint" style="color:#cbd5e1" data-i18n="installHint">Install: Chrome ⋮ → Install app · iPhone Safari Share → Add to Home Screen</p></section>
 <section id="start" class="card"><h2 data-i18n="start">Start</h2>
 <h3 data-i18n="createTitle">Create a challenge</h3>
 <label><span data-i18n="yourName">Your name</span><input id="createName" autocomplete="name" maxlength="40" placeholder="Ali"></label>
@@ -54,7 +54,7 @@ a{overflow-wrap:anywhere;word-break:break-word}
 <hr><h3 data-i18n="joinTitle">Join a friend challenge</h3>
 <label><span data-i18n="yourName">Your name</span><input id="joinName" autocomplete="name" maxlength="40" placeholder="Ali"></label>
 <label><span data-i18n="challengeCode">Challenge code</span><input id="joinCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CEM-ABC234"></label>
-<p style="color:#94a3b8" data-i18n="codeHint">Codes use unambiguous characters only (no 0, 1, I, L, or O).</p>
+<p style="color:#cbd5e1" data-i18n="codeHint">Codes use unambiguous characters only (no 0, 1, I, L, or O).</p>
 <p><button type="button" class="alt" onclick="joinChallenge()" data-i18n="joinButton">Join challenge</button></p>
 <p id="share"></p></section>
 
@@ -140,7 +140,7 @@ renderBoard();
 // Exam registry — add future exams here; filter UI reads this structure.
 const EXAMS=[{id:'final-2026',title:'Final 2026 — Cement Chemistry (Chm3101)',questions:24,essay:true,available:true},
 {id:'midterm',title:'Midterm',available:false},{id:'past-exams',title:'Past exams',available:false}];
-function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ + Essay Q2';localStorage.setItem('cementExam',id)}
+function filterExam(id){const e=EXAMS.find(x=>x.id===id);if(!e||!e.available)return;document.getElementById('examMeta').textContent=e.title+' · '+e.questions+' MCQ (23 graded + 1 paper note) + Essay Q2';localStorage.setItem('cementExam',id)}
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').classList.remove('hidden')});
 document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').classList.add('hidden')});
